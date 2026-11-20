@@ -1,121 +1,181 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+
+import { useEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const introRef = useRef(null)
+  const mottoRef = useRef(null)
+  const welcomeRef = useRef(null)
+
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  // Opening animation
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const timeline = gsap.timeline({
+        onComplete: () => {
+          if (introRef.current) {
+            introRef.current.style.pointerEvents = 'none'
+          }
+        },
+      })
+
+      gsap.set(welcomeRef.current, {
+        opacity: 0,
+        y: 35,
+      })
+
+      timeline
+        .to({}, { duration: 1.5 })
+
+        // Motto disappears
+        .to(mottoRef.current, {
+          opacity: 0,
+          y: -25,
+          duration: 0.8,
+          ease: 'power2.in',
+        })
+
+        // Blue screen lifts upwards
+        .to(introRef.current, {
+          yPercent: -100,
+          duration: 1.5,
+          ease: 'power4.inOut',
+        })
+
+        // Welcome message appears
+        .to(welcomeRef.current, {
+          opacity: 1,
+          y: 0,
+          duration: 1.2,
+          ease: 'power3.out',
+        }, '-=0.4')
+    })
+
+    return () => ctx.revert()
+  }, [])
+
+  // Close menu with Escape key
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [])
+
+  const closeMenu = () => {
+    setMenuOpen(false)
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+    <main className="homepage">
+
+      {/* School homepage */}
+      <section className="hero" id="home">
+
+        <div className="hero-overlay"></div>
+
+        {/* Welcome message */}
+        <div className="welcome-content" ref={welcomeRef}>
+
+          <p className="welcome-label">
+            A PLACE TO LEARN · LEAD · INSPIRE
           </p>
+
+          <h1>
+            WELCOME TO
+            <span>OUR SCHOOL</span>
+          </h1>
+
+          <p className="welcome-description">
+            Inspiring generations. Building a brighter future.
+          </p>
+
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
+
       </section>
 
-      <div className="ticks"></div>
+      {/* Navigation button */}
+      <button
+        type="button"
+        className={`menu-toggle ${menuOpen ? 'active' : ''}`}
+        onClick={() => setMenuOpen(!menuOpen)}
+        aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+        aria-expanded={menuOpen}
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      {/* Full-screen navigation */}
+      <div
+        className={`navigation-panel ${menuOpen ? 'open' : ''}`}
+        aria-hidden={!menuOpen}
+      >
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        <div className="navigation-content">
+
+          <p className="navigation-label">
+            EXPLORE OUR SCHOOL
+          </p>
+
+          <nav className="navigation-links">
+
+            <a href="#home" onClick={closeMenu}>
+              <span>01</span>
+              Home
+            </a>
+
+            <a href="#news" onClick={closeMenu}>
+              <span>02</span>
+              News
+            </a>
+
+            <a href="#history" onClick={closeMenu}>
+              <span>03</span>
+              History
+            </a>
+
+          </nav>
+
+          <p className="navigation-footer">
+            KNOWLEDGE · CHARACTER · EXCELLENCE
+          </p>
+
+        </div>
+
+      </div>
+
+      {/* Initial motto screen */}
+      <div className="intro-screen" ref={introRef}>
+
+        <div className="motto-container" ref={mottoRef}>
+
+          <p className="motto-label">
+            OUR MOTTO
+          </p>
+
+          <h2>
+            Knowledge Lights the Way.
+            <span>Character Shapes the Future.</span>
+          </h2>
+
+          <div className="motto-line"></div>
+
+        </div>
+
+      </div>
+
+    </main>
   )
 }
 
