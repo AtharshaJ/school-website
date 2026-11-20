@@ -1,0 +1,257 @@
+
+/* Towards the Light motto */
+
+.motto-container {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  overflow: visible;
+}
+
+.motto-title {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 7vw, 82px);
+  font-weight: 400;
+  letter-spacing: 7px;
+  line-height: 1.2;
+  color: #FFFFFF;
+}
+
+.motto-title span {
+  color: #C5A66B;
+}
+
+/* Golden light behind the text */
+
+.motto-light {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 350px;
+  height: 180px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse,
+    rgba(197, 166, 107, 0.35) 0%,
+    rgba(197, 166, 107, 0.12) 35%,
+    transparent 75%
+  );
+  filter: blur(25px);
+  opacity: 0;
+}
+
+/* Golden underline */
+
+.motto-line {
+  width: 0;
+  height: 2px;
+  margin: 35px auto 0;
+  background: #C5A66B;
+  box-shadow: 0 0 15px rgba(197, 166, 107, 0.6);
+}
+
+@media (max-width: 600px) {
+  .motto-title {
+    font-size: clamp(32px, 9vw, 48px);
+    letter-spacing: 4px;
+  }
+
+  .motto-light {
+    width: 250px;
+    height: 140px;
+  }
+}
+
+/* School name in homepage hero */
+
+.welcome-content h1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 5.5vw, 76px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: 2px;
+  color: #FFFFFF;
+}
+
+.welcome-content h1 span:first-child {
+  font-size: 0.85em;
+  letter-spacing: 3px;
+}
+
+.welcome-content h1 span:last-child {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 0.42em;
+  font-weight: 500;
+  letter-spacing: clamp(4px, 1vw, 10px);
+  color: #C5A66B;
+  margin-top: 8px;
+  text-transform: uppercase;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 600px) {
+  .welcome-content h1 {
+    font-size: clamp(30px, 8vw, 48px);
+    letter-spacing: 1px;
+  }
+
+  .welcome-content h1 span:last-child {
+    font-size: 0.48em;
+    letter-spacing: 4px;
+  }
+}
+
+/* Mobile homepage hero improvements */
+
+@media (max-width: 600px) {
+
+  .hero {
+    min-height: 75svh;
+    height: auto;
+    padding: 110px 18px 65px;
+   background-position: 65% center;
+  background-size: cover;
+  }
+
+  /* Vertical navy gradient */
+ .hero-overlay {
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(10, 29, 55, 0.38),
+      rgba(10, 29, 55, 0.48)
+    ),
+    linear-gradient(
+      to right,
+      #0A1D37 0%,
+      rgba(10, 29, 55, 0.92) 35%,
+      rgba(10, 29, 55, 0.55) 70%,
+      rgba(10, 29, 55, 0.25) 100%
+    );
+}
+
+  /* Center hero content */
+  .welcome-content {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    align-items: center;
+    text-align: center;
+  }
+
+  .welcome-label,
+  .welcome-description {
+    text-align: center;
+  }
+
+  .welcome-content h1 {
+    width: 100%;
+    align-items: center;
+    text-align: center;
+    font-size: clamp(28px, 8vw, 42px);
+    gap: 10px;
+  }
+
+  /* Keep the long school name on one line */
+ .welcome-content h1 span:first-child {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  font-size: clamp(16px, 5.2vw, 25px);
+  letter-spacing: 0;
+  max-width: 100%;
+}
+  .welcome-content h1 span:last-child {
+    white-space: nowrap;
+    font-size: clamp(13px, 4.2vw, 19px);
+    letter-spacing: 3px;
+  }
+
+  .welcome-description {
+    font-size: 13px;
+    max-width: 320px;
+  }
+}
+
+
+/* Refined homepage hero layout */
+
+.welcome-content {
+  width: min(55%, 650px);
+  margin-left: 7%;
+  margin-right: auto;
+  text-align: left;
+  align-items: flex-start;
+}
+
+.welcome-label {
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.welcome-content h1 {
+  align-items: flex-start;
+  text-align: left;
+  gap: 12px;
+  font-size: clamp(36px, 4.5vw, 62px);
+  line-height: 1.12;
+  letter-spacing: 1px;
+}
+
+.welcome-content h1 span:first-child {
+  font-size: 0.72em;
+  letter-spacing: 1px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.welcome-content h1 span:last-child {
+  font-size: clamp(17px, 2vw, 25px);
+  letter-spacing: 5px;
+  margin-top: 3px;
+}
+
+.welcome-description {
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-top: 12px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+  .welcome-content {
+    width: 86%;
+    margin: 0 auto;
+    text-align: center;
+    align-items: center;
+  }
+
+  .welcome-label,
+  .welcome-description {
+    text-align: center;
+  }
+
+  .welcome-content h1 {
+    align-items: center;
+    text-align: center;
+    font-size: clamp(32px, 7vw, 48px);
+  }
+
+  .welcome-content h1 span:last-child {
+    font-size: 18px;
+    letter-spacing: 3px;
+  }
+}

@@ -108,7 +108,7 @@
 .intro-screen {
   position: fixed;
   inset: 0;
-  z-index: 40;
+  z-index: 1100;
 
   background: #0b1e38;
 
@@ -162,9 +162,10 @@
 ================================= */
 
 .menu-toggle {
-  position: fixed;
-  top: 35px;
+  position: absolute;
+  top: 50%;
   right: 45px;
+  transform: translateY(-50%);
   z-index: 50;
 
   width: 55px;
@@ -287,7 +288,7 @@
   text-decoration: none;
 
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(38px, 7vw, 75px);
+ font-size: clamp(22px, 3vw, 36px);
 
   transition:
     color 0.3s ease,
@@ -339,13 +340,13 @@
 
 @media (max-width: 600px) {
 
-  .menu-toggle {
-    top: 20px;
-    right: 20px;
-
-    width: 48px;
-    height: 48px;
-  }
+.menu-toggle {
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+}
 
   .welcome-content {
     padding: 25px 18px;
@@ -431,4 +432,13 @@
   .hero {
     background-position: 70% center;
   }
+}
+
+.page-transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #0A1D37;
+  transform: translateY(100%);
+  pointer-events: none;
 }

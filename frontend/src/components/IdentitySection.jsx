@@ -5,24 +5,24 @@ import '../styles/identity.css'
 const identityCards = [
   {
     id: 1,
-    title: 'Our Motto',
-    tamilTitle: 'எங்கள் குறிக்கோள்',
-    englishText: 'The guiding principles of our school.',
-    tamilText: 'எமது பாடசாலையின் வழிகாட்டும் கொள்கைகள்.',
+    title: 'Motto',
+    tamilTitle: 'மகுட வாசகம்',
+    englishText: 'TOWARDS LIGHT.',
+    tamilText: 'ஒளியை காண்போம்.',
   },
   {
     id: 2,
-    title: 'Our Vision',
-    tamilTitle: 'எங்கள் தொலைநோக்குப் பார்வை',
-    englishText: 'Our hopes and aspirations for the future.',
-    tamilText: 'எதிர்காலத்திற்கான எமது இலட்சியங்களும் நோக்கங்களும்.',
+    title: 'Vision',
+    tamilTitle: 'தூரநோக்கு',
+    englishText: 'Creating a citizen of the world.',
+    tamilText: 'அகிலப்பிரசையை உருவாக்குவோம்.',
   },
   {
     id: 3,
-    title: 'Our Mission',
-    tamilTitle: 'எங்கள் பணிக்கூற்று',
-    englishText: 'Our commitment to education and excellence.',
-    tamilText: 'கல்வி மற்றும் சிறப்பிற்கான எமது அர்ப்பணிப்பு.',
+    title: 'Mission',
+    tamilTitle: 'நோக்கக்கூற்று',
+    englishText: 'Developing pedagogy and resource management for quality assurance of education and creating a community capable of facing challenges.',
+    tamilText: 'கல்வித்தர உறுதிப்பாட்டிற்கு ஆசிரியத்துவம், பௌதிகவளமுகாமை ஆகியவற்றை மேநிலைப்படுத்தி சவால்களுக்கு முகம் கொடுக்கும் சமூகம் ஒன்றைத் தோற்றுவித்தல்.',
   },
 ]
 
@@ -68,7 +68,7 @@ function IdentitySection() {
                   {card.englishText}
                 </span>
                 <span className="card-hint">
-                  Hover or tap to discover →
+                  View in Tamil →
                 </span>
               </span>
 
@@ -83,7 +83,7 @@ function IdentitySection() {
                   {card.tamilText}
                 </span>
                 <span className="card-hint">
-                  மீண்டும் பார்க்க ←
+                  ← ஆங்கிலத்தில் காண
                 </span>
               </span>
             </span>

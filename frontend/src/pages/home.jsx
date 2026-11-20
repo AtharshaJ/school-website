@@ -1,15 +1,24 @@
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import '../App.css'
+import '../styles/home.css'
 import IdentitySection from '../components/IdentitySection'
+import SiteNavigation from '../components/SiteNavigation'
+import SiteFooter from '../components/SiteFooter'
+import SiteHeader from '../components/SiteHeader'
+
 
 function Home() {
   const introRef = useRef(null)
   const mottoRef = useRef(null)
   const welcomeRef = useRef(null)
 
-  const [menuOpen, setMenuOpen] = useState(false)
+  const lightRef = useRef(null)
+const titleRef = useRef(null)
+const lineRef = useRef(null)
+
+  
 
   // Opening animation
   useEffect(() => {
@@ -27,11 +36,45 @@ function Home() {
         y: 35,
       })
 
-      timeline
-        .to({}, { duration: 1.5 })
+     timeline
 
-        // Motto disappears
-        .to(mottoRef.current, {
+  // Golden light appears
+  .to(lightRef.current, {
+    opacity: 1,
+    scale: 1.2,
+    duration: 1.5,
+    ease: 'power2.out',
+  })
+
+  // Towards the Light appears
+  .fromTo(titleRef.current,
+    {
+      opacity: 0,
+      y: 35,
+      letterSpacing: '14px',
+    },
+    {
+      opacity: 1,
+      y: 0,
+      letterSpacing: '7px',
+      duration: 1.4,
+      ease: 'power3.out',
+    },
+    '-=1'
+  )
+
+  // Golden underline expands
+  .to(lineRef.current, {
+    width: '120px',
+    duration: 1,
+    ease: 'power3.out',
+  }, '-=0.4')
+
+  // Brief pause before leaving
+  .to({}, { duration: 1 })
+
+  // Motto disappears
+  .to(mottoRef.current, {
           opacity: 0,
           y: -25,
           duration: 0.8,
@@ -57,27 +100,16 @@ function Home() {
     return () => ctx.revert()
   }, [])
 
-  // Close menu with Escape key
-  useEffect(() => {
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        setMenuOpen(false)
-      }
-    }
+  
 
-    window.addEventListener('keydown', handleKeyDown)
-
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [])
-
-  const closeMenu = () => {
-    setMenuOpen(false)
-  }
+ 
 
   return (
+    
     <main className="homepage">
+
+    <SiteHeader />
+     
 
       {/* School homepage */}
       <section className="hero" id="home">
@@ -92,9 +124,10 @@ function Home() {
           </p>
 
           <h1>
-            WELCOME TO
-            <span>OUR SCHOOL</span>
-          </h1>
+  WELCOME TO
+  <span>VEERAGATHTHIPPILLAI</span>
+  <span>MAHA VIDYALAYAM</span>
+</h1>
 
           <p className="welcome-description">
             Inspiring generations. Building a brighter future.
@@ -106,78 +139,30 @@ function Home() {
 
       <IdentitySection />
 
-      {/* Navigation button */}
-      <button
-        type="button"
-        className={`menu-toggle ${menuOpen ? 'active' : ''}`}
-        onClick={() => setMenuOpen(!menuOpen)}
-        aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-        aria-expanded={menuOpen}
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+     
 
-      {/* Full-screen navigation */}
-      <div
-        className={`navigation-panel ${menuOpen ? 'open' : ''}`}
-        aria-hidden={!menuOpen}
-      >
-
-        <div className="navigation-content">
-
-          <p className="navigation-label">
-            EXPLORE OUR SCHOOL
-          </p>
-
-          <nav className="navigation-links">
-
-            <a href="#home" onClick={closeMenu}>
-              <span>01</span>
-              Home
-            </a>
-
-            <a href="#news" onClick={closeMenu}>
-              <span>02</span>
-              News
-            </a>
-
-            <a href="#history" onClick={closeMenu}>
-              <span>03</span>
-              History
-            </a>
-
-          </nav>
-
-          <p className="navigation-footer">
-            KNOWLEDGE · CHARACTER · EXCELLENCE
-          </p>
-
-        </div>
-
-      </div>
+  
+     
+    
 
       {/* Initial motto screen */}
       <div className="intro-screen" ref={introRef}>
 
-        <div className="motto-container" ref={mottoRef}>
+     <div className="motto-container" ref={mottoRef}>
 
-          <p className="motto-label">
-            OUR MOTTO
-          </p>
+  <div className="motto-light" ref={lightRef}></div>
 
-          <h2>
-            Knowledge Lights the Way.
-            <span>Character Shapes the Future.</span>
-          </h2>
+  <h2 className="motto-title" ref={titleRef}>
+    TOWARDS
+    <span>THE LIGHT</span>
+  </h2>
 
-          <div className="motto-line"></div>
+  <div className="motto-line" ref={lineRef}></div>
 
-        </div>
+</div>
 
       </div>
-
+   <SiteFooter />
     </main>
   )
 }

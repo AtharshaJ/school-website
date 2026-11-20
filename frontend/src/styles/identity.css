@@ -7,7 +7,7 @@
   width: 100%;
   min-height: 650px;
   padding: 100px 8%;
-  background: #f7f5ef;
+  background-color: #F1F5FA;
   color: #0a1d37;
 }
 
@@ -165,5 +165,75 @@
   .identity-card-front,
   .identity-card-back {
     padding: 28px;
+  }
+}
+
+
+/* ==============================
+   TAMIL CARD CONTENT FIX
+============================== */
+
+/* Give the back of the card better content spacing */
+.identity-card-back {
+  justify-content: flex-start;
+  gap: 18px;
+  padding: 28px;
+  overflow: hidden;
+}
+
+.identity-card-back .card-title {
+  font-family: 'Noto Sans Tamil', 'Latha', sans-serif;
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.5;
+  overflow-wrap: normal;
+  word-break: normal;
+  min-width: 0;
+}
+
+.identity-card-back .card-description {
+  font-family: 'Noto Sans Tamil', 'Latha', sans-serif;
+  font-size: 15px;
+  line-height: 1.9;
+  overflow-wrap: normal;
+  word-break: normal;
+  min-width: 0;
+}
+
+.identity-card-back .card-hint {
+  margin-top: auto;
+  padding-top: 8px;
+  line-height: 1.6;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  .identity-card {
+    height: 370px;
+  }
+
+  .identity-card-front,
+  .identity-card-back {
+    padding: 24px;
+  }
+
+  .identity-card-back {
+  justify-content: flex-start;
+  gap: 14px;
+  padding: 24px;
+  overflow: visible;
+}
+
+  .identity-card-back .card-title {
+    font-size: 22px;
+    line-height: 1.55;
+  }
+
+  .identity-card-back .card-description {
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .identity-card-back .card-hint {
+    font-size: 12px;
   }
 }
