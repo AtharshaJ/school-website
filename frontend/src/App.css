@@ -22,34 +22,38 @@
    HERO SECTION
 ================================= */
 
+
 .hero {
   position: relative;
   width: 100%;
   min-height: 100vh;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background-image: url('https://images.unsplash.com/photo-1562774053-701939374585?w=2000');
+  background-image: url('/school-gate.jpg');
   background-size: cover;
-  background-position: center;
+  background-position: right center;
   background-repeat: no-repeat;
 }
 
 /* Dark photograph overlay */
 
+
 .hero-overlay {
   position: absolute;
   inset: 0;
+  z-index: 1;
 
   background: linear-gradient(
-    90deg,
-    rgba(5, 20, 45, 0.75),
-    rgba(5, 20, 45, 0.35),
-    rgba(5, 20, 45, 0.65)
+    to right,
+    #0a1d37 0%,
+    #0a1d37 35%,
+    rgba(10, 29, 55, 0.85) 45%,
+    rgba(10, 29, 55, 0.45) 55%,
+    rgba(10, 29, 55, 0) 70%
   );
 }
+
+
+
 
 /* =================================
    WELCOME MESSAGE
@@ -414,3 +418,17 @@
   }
 }
 
+
+/* Tablet screens */
+@media (max-width: 1024px) {
+  .hero {
+    background-position: 65% center;
+  }
+}
+
+/* Mobile screens */
+@media (max-width: 600px) {
+  .hero {
+    background-position: 70% center;
+  }
+}
