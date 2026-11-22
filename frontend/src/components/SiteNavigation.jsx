@@ -65,10 +65,7 @@ function SiteNavigation() {
               News
             </Link>
 
-            <Link to="/#history" onClick={closeMenu}>
-              <span>04</span>
-              History
-            </Link>
+           <Link to="/history" onClick={closeMenu}><span>04</span>History</Link>
 
           </nav>
 

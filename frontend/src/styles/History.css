@@ -1,0 +1,211 @@
+
+/* ==============================
+   HISTORY PAGE
+============================== */
+
+.history-page {
+  min-height: 100vh;
+  background: #F1F5FA;
+  color: #0A1D37;
+}
+
+/* ==============================
+   HISTORY HERO
+============================== */
+
+.history-hero {
+  position: relative;
+  min-height: 80vh;
+  width: 100%;
+  padding: 120px 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  background-image: url('/history.png');
+  background-size: cover;
+ background-position: center 25%;
+  background-repeat: no-repeat;
+}
+
+.history-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to right,
+    rgba(10, 29, 55, 0.85),
+    rgba(10, 29, 55, 0.55),
+    rgba(10, 29, 55, 0.35)
+  );
+}
+
+.history-hero-content {
+  position: relative;
+  z-index: 2;
+  color: white;
+}
+
+.history-hero-content > p {
+  color: #D8BD83;
+  font-size: 12px;
+  letter-spacing: 5px;
+  margin-bottom: 25px;
+}
+
+.history-hero-content h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(45px, 7vw, 85px);
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.history-hero-content span {
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ==============================
+   HISTORY INTRODUCTION
+============================== */
+
+.history-intro {
+  max-width: 900px;
+  margin: auto;
+  padding: 100px 25px;
+  text-align: center;
+}
+
+.history-label,
+.history-section-heading > p {
+  color: #A1844F;
+  font-size: 12px;
+  letter-spacing: 4px;
+  margin-bottom: 18px;
+}
+
+.history-intro h2,
+.history-section-heading h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 500;
+}
+
+.history-year {
+  font-family: Georgia, serif;
+  font-size: clamp(65px, 10vw, 110px);
+  color: #C5A66B;
+  margin: 30px 0;
+  line-height: 1.2;
+}
+
+.history-description {
+  max-width: 720px;
+  margin: auto;
+  font-size: 17px;
+  line-height: 2;
+  color: #52647A;
+}
+
+/* ==============================
+   HISTORICAL TIMELINE
+============================== */
+
+.history-timeline {
+  background: white;
+  padding: 100px 8%;
+}
+
+.history-section-heading {
+  text-align: center;
+  margin-bottom: 65px;
+}
+
+.timeline-item {
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 30px;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 35px;
+
+  border-left: 3px solid #C5A66B;
+  background: #F1F5FA;
+  border-radius: 0 12px 12px 0;
+}
+
+.timeline-item > span {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  color: #A1844F;
+  font-weight: 600;
+}
+
+.timeline-item h3 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+
+.timeline-item p {
+  color: #52647A;
+  line-height: 1.8;
+}
+
+.history-note {
+  text-align: center;
+  margin-top: 35px;
+  color: #718096;
+  font-size: 14px;
+}
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 600px) {
+  .history-hero {
+    min-height: 70vh;
+    padding: 100px 20px;
+  }
+
+  .history-hero-content > p {
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  .history-hero-content span {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .history-intro {
+    padding: 75px 22px;
+  }
+
+  .history-description {
+    font-size: 15px;
+  }
+
+  .history-timeline {
+    padding: 75px 20px;
+  }
+
+  .timeline-item {
+    gap: 18px;
+    padding: 22px 18px;
+  }
+
+  .timeline-item > span {
+    font-size: 24px;
+  }
+
+  .timeline-item h3 {
+    font-size: 20px;
+  }
+}

@@ -1,43 +1,83 @@
 
+/* ==============================
+   SCHOOL SONG PAGE
+============================== */
+
 .school-song-page {
   min-height: 100vh;
   background: #F1F5FA;
   color: #0A1D37;
 }
 
-/* Hero section */
+/* ==============================
+   HERO SECTION
+============================== */
+
 .school-song-hero {
-  min-height: 380px;
-  padding: 100px 20px;
+  position: relative;
+  width: 100%;
+  min-height: 85vh;
+  padding: 120px 20px;
+
   display: flex;
-  flex-direction: column;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+
   text-align: center;
-  background: #0A1D37;
+  background-image: url('/school-anthem.jpg');
+  background-size: cover;
+  background-position: center 5%;
+  background-repeat: no-repeat;
+
+  overflow: hidden;
+}
+
+.school-song-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: linear-gradient(
+    to right,
+    rgba(10, 29, 55, 0.72) 0%,
+    rgba(10, 29, 55, 0.58) 45%,
+    rgba(10, 29, 55, 0.40) 100%
+  );
+}
+
+.school-song-hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 30px 20px;
   color: white;
 }
 
 .school-song-label {
+  color: #D8BD83;
   font-size: 12px;
-  letter-spacing: 4px;
-  color: #C5A66B;
-  margin-bottom: 22px;
+  letter-spacing: 5px;
+  margin-bottom: 25px;
 }
 
-.school-song-hero h1 {
+.school-song-hero-content h1 {
   font-family: Georgia, serif;
-  font-size: clamp(42px, 6vw, 68px);
-  font-weight: 500;
-  margin-bottom: 18px;
+  font-size: clamp(45px, 7vw, 85px);
+  font-weight: 400;
+  color: white;
 }
 
-.school-song-hero > p:last-child {
-  color: #D3DDEA;
+.school-song-hero-content > p:last-child {
+  margin-top: 25px;
   font-size: 16px;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 1px;
 }
 
-/* Song content */
+/* ==============================
+   SONG CONTENT
+============================== */
+
 .school-song-content {
   max-width: 1000px;
   margin: 0 auto;
@@ -62,39 +102,115 @@
   font-weight: 500;
 }
 
-.song-placeholder {
-  max-width: 750px;
-  margin: 0 auto;
-  padding: 55px 35px;
-  text-align: center;
-  background: white;
-  border-radius: 12px;
+/* ==============================
+   TAMIL ANTHEM LYRICS
+============================== */
+
+.song-lyrics {
+  max-width: 850px;
+  margin: 50px auto;
+  padding: 55px 40px;
+
+  background: #FFFFFF;
+  border-radius: 16px;
   border: 1px solid #E1E8F0;
-  box-shadow: 0 12px 35px rgba(10, 29, 55, 0.06);
+  box-shadow: 0 12px 35px rgba(10, 29, 55, 0.09);
+
+  text-align: center;
+  color: #0A1D37;
 }
 
-.song-placeholder p {
-  font-family: Georgia, serif;
-  font-size: 25px;
-  margin-bottom: 15px;
+.song-lyrics h3 {
+  font-family: 'Noto Sans Tamil', 'Latha', sans-serif;
+  font-size: 27px;
+  color: #A8874E;
+  margin-bottom: 40px;
 }
 
-.song-placeholder span {
-  color: #718096;
+.lyrics-stanza {
+  margin-bottom: 35px;
+}
+
+.lyrics-stanza p {
+  font-family: 'Noto Sans Tamil', 'Latha', sans-serif;
+  font-size: 18px;
+  line-height: 2.1;
+  font-weight: 400;
+}
+
+.lyrics-stanza span {
+  display: block;
+  margin-top: 10px;
+  color: #A8874E;
   font-size: 15px;
+  font-style: italic;
 }
+
+/* ==============================
+   MOBILE RESPONSIVENESS
+============================== */
 
 @media (max-width: 600px) {
+
   .school-song-hero {
-    min-height: 300px;
-    padding: 75px 20px;
+    min-height: 75vh;
+    padding: 100px 18px;
+    background-position: center 10%;
+    background-size: cover;
+  }
+
+  .school-song-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  .school-song-hero-content h1 {
+    font-size: clamp(38px, 10vw, 52px);
+  }
+
+  .school-song-hero-content > p:last-child {
+    font-size: 14px;
+    line-height: 1.8;
   }
 
   .school-song-content {
-    padding: 65px 20px;
+    padding: 65px 15px;
   }
 
-  .song-placeholder {
-    padding: 40px 20px;
+  .song-lyrics {
+    margin: 30px auto;
+    padding: 35px 18px;
+  }
+
+  .song-lyrics h3 {
+    font-size: 23px;
+  }
+
+  .lyrics-stanza {
+    margin-bottom: 28px;
+  }
+
+  .lyrics-stanza p {
+    font-size: 15px;
+    line-height: 2;
+  }
+
+  .lyrics-stanza span {
+    font-size: 13px;
+  }
+}
+
+/* ==============================
+   TABLET RESPONSIVENESS
+============================== */
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .school-song-hero {
+    min-height: 75vh;
+    background-position: center 5%;
+  }
+
+  .song-lyrics {
+    padding: 45px 30px;
   }
 }

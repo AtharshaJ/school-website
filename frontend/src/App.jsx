@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Home from './pages/home'
 import Admin from './pages/Admin'
 import SchoolSong from './pages/SchoolSong.jsx'
+import History from './pages/History.jsx'
 import PageTransition from './components/PageTransition'
 
 function App() {
@@ -11,14 +12,10 @@ function App() {
     <BrowserRouter>
       <PageTransition>
         <Routes>
-          {/* Public homepage */}
           <Route path="/" element={<Home />} />
-
-          {/* Admin page */}
           <Route path="/admin" element={<Admin />} />
-
-          {/* School Song page */}
           <Route path="/school-song" element={<SchoolSong />} />
+          <Route path="/history" element={<History />} />
         </Routes>
       </PageTransition>
     </BrowserRouter>
