@@ -6,6 +6,9 @@ import Admin from './pages/Admin'
 import SchoolSong from './pages/SchoolSong.jsx'
 import History from './pages/History.jsx'
 import PageTransition from './components/PageTransition'
+import News from './pages/News.jsx'
+import Academics from './pages/Academics.jsx'
+import Contact from './pages/Contact.jsx'
 
 function App() {
   return (
@@ -16,6 +19,9 @@ function App() {
           <Route path="/admin" element={<Admin />} />
           <Route path="/school-song" element={<SchoolSong />} />
           <Route path="/history" element={<History />} />
+          <Route path="/news" element={<News />} />
+          <Route path="/academics" element={<Academics />} />
+          <Route path="/contact" element={<Contact />} />
         </Routes>
       </PageTransition>
     </BrowserRouter>

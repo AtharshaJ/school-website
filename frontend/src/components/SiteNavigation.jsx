@@ -60,12 +60,22 @@ function SiteNavigation() {
               School Song
             </Link>
 
-            <Link to="/#news" onClick={closeMenu}>
+            <Link to="/news" onClick={closeMenu}>
               <span>03</span>
-              News
+              News & Events
             </Link>
 
-           <Link to="/history" onClick={closeMenu}><span>04</span>History</Link>
+            <Link to="/academics" onClick={closeMenu}>
+              <span>04</span>
+              Academics & Achievments
+            </Link>
+
+            <Link to="/history" onClick={closeMenu}><span>05</span>History</Link>
+
+            <Link to="/contact" onClick={closeMenu}>
+              <span>06</span>
+              Contact Us
+            </Link>
 
           </nav>
 
