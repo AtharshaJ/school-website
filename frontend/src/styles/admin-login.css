@@ -1,0 +1,142 @@
+/* ==============================
+   ADMIN LOGIN PAGE
+============================== */
+
+.admin-login-page {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    background: #F1F5FA;
+    font-family: 'Segoe UI', sans-serif;
+    color: #0A1D37;
+}
+
+/* Login Card */
+
+.admin-login-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 42px;
+    background: #FFFFFF;
+    border-radius: 16px;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 12px 40px rgba(10, 29, 55, 0.09);
+}
+
+/* Heading */
+
+.admin-login-heading {
+    text-align: center;
+    margin-bottom: 34px;
+}
+
+.admin-login-heading h1 {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #0A1D37;
+    margin: 0 0 9px;
+}
+
+.admin-login-heading p {
+    font-size: 14px;
+    color: #718096;
+    margin: 0;
+}
+
+/* Form */
+
+.admin-login-card form {
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-login-card label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #0A1D37;
+}
+
+.admin-login-card input {
+    width: 100%;
+    padding: 13px 14px;
+    margin-bottom: 22px;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    color: #0A1D37;
+    background: #FFFFFF;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.admin-login-card input:focus {
+    border-color: #A1844F;
+    box-shadow: 0 0 0 3px rgba(161, 132, 79, 0.12);
+}
+
+/* Login Button */
+
+.admin-login-card button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #0A1D37;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.admin-login-card button:hover:not(:disabled) {
+    background: #173E70;
+}
+
+.admin-login-card button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Error Message */
+
+.admin-login-error {
+    padding: 11px 13px;
+    margin: 0 0 18px;
+    border-radius: 7px;
+    background: #FEF2F2;
+    color: #B91C1C;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Footer */
+
+.admin-login-footer {
+    text-align: center;
+    margin: 25px 0 0;
+    font-size: 12px;
+    color: #94A3B8;
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+    .admin-login-page {
+        padding: 18px;
+    }
+
+    .admin-login-card {
+        padding: 30px 23px;
+    }
+
+    .admin-login-heading h1 {
+        font-size: 23px;
+    }
+}

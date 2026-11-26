@@ -1,6 +1,17 @@
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import {
+  collection,
+  getDocs,
+  addDoc,
+  updateDoc,
+  deleteDoc,
+  doc,
+  serverTimestamp,
+} from 'firebase/firestore'
+import { db } from '../firebase/firebase'
 import '../styles/admin.css'
+import { uploadToCloudinary } from '../utils/uploadToCloudinary'
 
 const emptyForm = {
   postFormat: 'Article',
@@ -35,9 +46,65 @@ function Admin() {
 
   const [contentForm, setContentForm] = useState(emptyForm)
 
+  const [loadingContent, setLoadingContent] = useState(true)
+  const [contentError, setContentError] = useState('')
+  const [uploadingImage, setUploadingImage] = useState(false)
   // ==============================
   // PAGINATION
   // ==============================
+
+
+  useEffect(() => {
+    const loadContent = async () => {
+      try {
+        setLoadingContent(true)
+        setContentError('')
+
+        const snapshot = await getDocs(
+          collection(db, 'websiteContent')
+        )
+
+        const articles = snapshot.docs.map((document) => {
+          const data = document.data()
+
+          return {
+            ...data,
+            id: document.id,
+            imagePreview: data.imageUrl || null,
+          }
+        })
+
+        // Sort newest content first
+        articles.sort((a, b) => {
+          const dateA = a.createdAt?.toMillis?.() || 0
+          const dateB = b.createdAt?.toMillis?.() || 0
+
+          return dateB - dateA
+        })
+
+        setNewsArticles(
+          articles.filter(
+            (article) => article.category !== 'Achievements'
+          )
+        )
+
+        setAchievementArticles(
+          articles.filter(
+            (article) => article.category === 'Achievements'
+          )
+        )
+
+      } catch (error) {
+        console.error('Error loading website content:', error)
+        setContentError('Unable to load website content. Please refresh.')
+      } finally {
+        setLoadingContent(false)
+      }
+    }
+
+    loadContent()
+  }, [])
+
 
   const articlesPerPage = 6
 
@@ -116,11 +183,14 @@ function Admin() {
   // SAVE CONTENT
   // ==============================
 
-  const handleSaveContent = (e) => {
+
+
+  const handleSaveContent = async (e) => {
     e.preventDefault()
 
     const format = contentForm.postFormat
 
+    // Validate article
     if (format === 'Article') {
       if (
         !contentForm.title.trim() ||
@@ -132,18 +202,25 @@ function Admin() {
       }
     }
 
+    // Find existing article when editing
+    const existingArticle = [
+      ...newsArticles,
+      ...achievementArticles,
+    ].find((article) => article.id === editingNewsId)
 
 
-    if (format === 'Poster' && !contentForm.image) {
-      const existing = [...newsArticles, ...achievementArticles]
-        .find((article) => article.id === editingNewsId)
 
-      if (!existing?.imagePreview) {
-        alert('Please upload a poster.')
-        return
-      }
+    // Validate poster
+    if (
+      format === 'Poster' &&
+      !contentForm.image &&
+      !existingArticle?.imageUrl
+    ) {
+      alert('Please select an image for the poster.')
+      return
     }
 
+    // Validate social media URL
     if (format === 'SocialLink') {
       if (!contentForm.postUrl.trim()) {
         alert('Please enter the social media post URL.')
@@ -164,67 +241,108 @@ function Admin() {
 
     const isEditing = editingNewsId !== null
 
-    const existingArticle = [
-      ...newsArticles,
-      ...achievementArticles,
-    ].find((article) => article.id === editingNewsId)
-
     const isAchievement =
       contentForm.category === 'Achievements'
 
-    const newArticle = {
-      ...contentForm,
-      id: editingNewsId || Date.now(),
-      imagePreview: contentForm.image
-        ? URL.createObjectURL(contentForm.image)
-        : existingArticle?.imagePreview || null,
-    }
+    try {
 
-    // Remove the previous version when editing.
-    if (isEditing) {
+      let uploadedImage = null
+
+      if (contentForm.image) {
+        try {
+          setUploadingImage(true)
+          uploadedImage = await uploadToCloudinary(contentForm.image)
+        } finally {
+          setUploadingImage(false)
+        }
+      }
+      const contentData = {
+        postFormat: contentForm.postFormat,
+        title: contentForm.title.trim(),
+        category: contentForm.category,
+        achievementType: contentForm.achievementType,
+        date: contentForm.date,
+        content: contentForm.content.trim(),
+        platform: contentForm.platform,
+        postUrl: contentForm.postUrl.trim(),
+
+        imageUrl: uploadedImage?.imageUrl || existingArticle?.imageUrl || null,
+        imagePublicId: uploadedImage?.publicId || existingArticle?.imagePublicId || null,
+
+        status: 'published',
+        updatedAt: serverTimestamp(),
+      }
+
+      if (isEditing) {
+        await updateDoc(
+          doc(db, 'websiteContent', editingNewsId),
+          contentData
+        )
+      } else {
+        const newDoc = await addDoc(
+          collection(db, 'websiteContent'),
+          {
+            ...contentData,
+            createdAt: serverTimestamp(),
+          }
+        )
+
+        contentData.id = newDoc.id
+      }
+
+      const savedArticle = {
+        ...contentData,
+        id: editingNewsId || contentData.id,
+        imagePreview: contentData.imageUrl,
+      }
+
+      // Update the local display
       setNewsArticles((previous) =>
-        previous.filter((article) => article.id !== editingNewsId)
+        previous.filter((article) => article.id !== savedArticle.id)
       )
 
       setAchievementArticles((previous) =>
-        previous.filter((article) => article.id !== editingNewsId)
+        previous.filter((article) => article.id !== savedArticle.id)
       )
+
+      if (isAchievement) {
+        setAchievementArticles((previous) => [
+          savedArticle,
+          ...previous,
+        ])
+
+        setContentType('Achievements')
+        setAchievementFilter(savedArticle.achievementType)
+      } else {
+        setNewsArticles((previous) => [
+          savedArticle,
+          ...previous,
+        ])
+
+        setContentType('News')
+      }
+
+      setContentForm(emptyForm)
+      setEditingNewsId(null)
+      setShowNewsEditor(false)
+      setPreviewNews(null)
+      setCurrentPage(1)
+
+      alert(
+        isEditing
+          ? 'Content updated successfully!'
+          : 'Content published successfully!'
+      )
+
+    } catch (error) {
+      console.error('Error saving content:', error)
+      alert('Unable to save content. Please try again.')
     }
-
-    // Save in the correct list.
-    if (isAchievement) {
-      setAchievementArticles((previous) => [
-        newArticle,
-        ...previous.filter((article) => article.id !== newArticle.id),
-      ])
-
-      setContentType('Achievements')
-      setAchievementFilter(newArticle.achievementType)
-    } else {
-      setNewsArticles((previous) => [
-        newArticle,
-        ...previous.filter((article) => article.id !== newArticle.id),
-      ])
-
-      setContentType('News')
-    }
-
-    setContentForm(emptyForm)
-    setEditingNewsId(null)
-    setShowNewsEditor(false)
-    setPreviewNews(null)
-    setCurrentPage(1)
-
-    alert(
-      isEditing
-        ? 'Content updated successfully!'
-        : 'Content published successfully!'
-    )
   }
 
-  // ==============================
+
   // EDIT CONTENT
-  // ==============================
+
 
   const handleEditContent = (article) => {
     setContentType(
@@ -245,32 +363,44 @@ function Admin() {
     setShowNewsEditor(true)
   }
 
-  // ==============================
+  //Delete content
   // DELETE CONTENT
   // ==============================
 
-  const handleDeleteContent = (article) => {
+
+  const handleDeleteContent = async (article) => {
     const confirmDelete = window.confirm(
       `Are you sure you want to delete "${article.title || getFormatLabel(article.postFormat)}"?`
     )
 
     if (!confirmDelete) return
 
-    if (article.category === 'Achievements') {
-      setAchievementArticles((previous) =>
-        previous.filter((item) => item.id !== article.id)
+    try {
+      await deleteDoc(
+        doc(db, 'websiteContent', article.id)
       )
-    } else {
-      setNewsArticles((previous) =>
-        previous.filter((item) => item.id !== article.id)
-      )
+
+      if (article.category === 'Achievements') {
+        setAchievementArticles((previous) =>
+          previous.filter((item) => item.id !== article.id)
+        )
+      } else {
+        setNewsArticles((previous) =>
+          previous.filter((item) => item.id !== article.id)
+        )
+      }
+
+      setPreviewNews(null)
+      setCurrentPage(1)
+
+      alert('Content deleted successfully!')
+
+    } catch (error) {
+      console.error('Error deleting content:', error)
+      alert('Unable to delete content. Please try again.')
     }
-
-    setPreviewNews(null)
-    setCurrentPage(1)
-
-    alert('Content deleted successfully!')
   }
+
 
   // ==============================
   // NAVIGATION
@@ -996,10 +1126,13 @@ function Admin() {
                       <button
                         type="submit"
                         className="admin-primary-button"
+                        disabled={uploadingImage}
                       >
-                        {editingNewsId
-                          ? 'Update Content'
-                          : 'Publish Content'}
+                        {uploadingImage
+                          ? 'Uploading image...'
+                          : editingNewsId
+                            ? 'Update Content'
+                            : 'Publish Content'}
                       </button>
 
                     </div>
