@@ -9,9 +9,11 @@ import {
   doc,
   serverTimestamp,
 } from 'firebase/firestore'
-import { db } from '../firebase/firebase'
+import { auth, db } from '../firebase/firebase'
 import '../styles/admin.css'
 import { uploadToCloudinary } from '../utils/uploadToCloudinary'
+import { uploadPdfToCloudinary } from '../utils/uploadPdfToCloudinary'
+import { CLOUDINARY_DELETE_WORKER_URL } from '../cloudinary'
 
 const emptyForm = {
   postFormat: 'Article',
@@ -20,6 +22,7 @@ const emptyForm = {
   achievementType: 'Sports',
   date: '',
   image: null,
+  pdf: null,
   content: '',
   platform: 'Facebook',
   postUrl: '',
@@ -49,6 +52,7 @@ function Admin() {
   const [loadingContent, setLoadingContent] = useState(true)
   const [contentError, setContentError] = useState('')
   const [uploadingImage, setUploadingImage] = useState(false)
+  const [uploadingPdf, setUploadingPdf] = useState(false)
   // ==============================
   // PAGINATION
   // ==============================
@@ -185,6 +189,7 @@ function Admin() {
 
 
 
+
   const handleSaveContent = async (e) => {
     e.preventDefault()
 
@@ -207,8 +212,6 @@ function Admin() {
       ...newsArticles,
       ...achievementArticles,
     ].find((article) => article.id === editingNewsId)
-
-
 
     // Validate poster
     if (
@@ -245,9 +248,10 @@ function Admin() {
       contentForm.category === 'Achievements'
 
     try {
-
       let uploadedImage = null
+      let uploadedPdf = null
 
+      // Upload image if a new image is selected
       if (contentForm.image) {
         try {
           setUploadingImage(true)
@@ -256,6 +260,17 @@ function Admin() {
           setUploadingImage(false)
         }
       }
+
+      // Upload PDF if a new PDF is selected
+      if (contentForm.pdf) {
+        try {
+          setUploadingPdf(true)
+          uploadedPdf = await uploadPdfToCloudinary(contentForm.pdf)
+        } finally {
+          setUploadingPdf(false)
+        }
+      }
+
       const contentData = {
         postFormat: contentForm.postFormat,
         title: contentForm.title.trim(),
@@ -266,8 +281,25 @@ function Admin() {
         platform: contentForm.platform,
         postUrl: contentForm.postUrl.trim(),
 
-        imageUrl: uploadedImage?.imageUrl || existingArticle?.imageUrl || null,
-        imagePublicId: uploadedImage?.publicId || existingArticle?.imagePublicId || null,
+        imageUrl:
+          uploadedImage?.imageUrl ||
+          existingArticle?.imageUrl ||
+          null,
+
+        imagePublicId:
+          uploadedImage?.publicId ||
+          existingArticle?.imagePublicId ||
+          null,
+
+        pdfUrl:
+          uploadedPdf?.pdfUrl ||
+          existingArticle?.pdfUrl ||
+          null,
+
+        pdfPublicId:
+          uploadedPdf?.publicId ||
+          existingArticle?.pdfPublicId ||
+          null,
 
         status: 'published',
         updatedAt: serverTimestamp(),
@@ -336,9 +368,13 @@ function Admin() {
 
     } catch (error) {
       console.error('Error saving content:', error)
-      alert('Unable to save content. Please try again.')
+      alert(error.message || 'Unable to save content. Please try again.')
+    } finally {
+      setUploadingImage(false)
+      setUploadingPdf(false)
     }
   }
+
 
 
   // EDIT CONTENT
@@ -368,6 +404,7 @@ function Admin() {
   // ==============================
 
 
+
   const handleDeleteContent = async (article) => {
     const confirmDelete = window.confirm(
       `Are you sure you want to delete "${article.title || getFormatLabel(article.postFormat)}"?`
@@ -376,6 +413,29 @@ function Admin() {
     if (!confirmDelete) return
 
     try {
+      // Prepare associated Cloudinary assets
+      const assets = []
+
+      if (article.imagePublicId) {
+        assets.push({
+          publicId: article.imagePublicId,
+          type: 'image',
+        })
+      }
+
+      if (article.pdfPublicId) {
+        assets.push({
+          publicId: article.pdfPublicId,
+          type: 'raw',
+        })
+      }
+
+      // Delete image and PDF from Cloudinary
+      if (assets.length > 0) {
+        await deleteCloudinaryAssets(assets)
+      }
+
+      // Delete article from Firestore
       await deleteDoc(
         doc(db, 'websiteContent', article.id)
       )
@@ -393,18 +453,49 @@ function Admin() {
       setPreviewNews(null)
       setCurrentPage(1)
 
-      alert('Content deleted successfully!')
+      alert('Content and associated media deleted successfully!')
 
     } catch (error) {
       console.error('Error deleting content:', error)
-      alert('Unable to delete content. Please try again.')
+
+      alert(
+        error.message ||
+        'Unable to delete content. Please try again.'
+      )
     }
   }
 
 
-  // ==============================
-  // NAVIGATION
-  // ==============================
+  const deleteCloudinaryAssets = async (assets) => {
+    if (!assets.length) return
+
+    const user = auth.currentUser
+
+    if (!user) {
+      throw new Error('Please log in again.')
+    }
+
+    const idToken = await user.getIdToken()
+
+    const response = await fetch(CLOUDINARY_DELETE_WORKER_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${idToken}`,
+      },
+      body: JSON.stringify({ assets }),
+    })
+
+    const data = await response.json()
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || 'Cloudinary file deletion failed.')
+    }
+
+    return data
+  }
+
+  //Navigation
 
   const navigateTo = (page) => {
     setActivePage(page)
@@ -609,6 +700,31 @@ function Admin() {
                       <p>{previewNews.content}</p>
                     )}
 
+                    {previewNews.pdfUrl && (
+                      <div className="admin-pdf-attachment">
+                        <span>📄 Attached Document</span>
+
+                        <div className="admin-pdf-actions">
+                          <a
+                            href={previewNews.pdfUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            View PDF
+                          </a>
+
+                          <a
+                            href={previewNews.pdfUrl}
+                            download
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            Download PDF
+                          </a>
+                        </div>
+                      </div>
+                    )}
+
                     <a
                       href={previewNews.postUrl}
                       target="_blank"
@@ -622,6 +738,31 @@ function Admin() {
                 {previewNews.content && (
                   <div className="admin-detail-full-text">
                     {previewNews.content}
+                  </div>
+                )}
+
+                {previewNews.pdfUrl && (
+                  <div className="admin-pdf-attachment">
+                    <span>📄 Attached Document</span>
+
+                    <div className="admin-pdf-actions">
+                      <a
+                        href={previewNews.pdfUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        View PDF
+                      </a>
+
+                      <a
+                        href={previewNews.pdfUrl}
+                        download
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Download PDF
+                      </a>
+                    </div>
                   </div>
                 )}
 
@@ -1087,6 +1228,23 @@ function Admin() {
                           contentForm.imagePreview && (
                             <p>Existing image will be kept if no new image is selected.</p>
                           )}
+
+                        <label>Attach PDF (Optional)</label>
+
+                        <input
+                          type="file"
+                          accept="application/pdf"
+                          onChange={(e) =>
+                            setContentForm({
+                              ...contentForm,
+                              pdf: e.target.files[0] || null,
+                            })
+                          }
+                        />
+
+                        {contentForm.pdf && (
+                          <p>Selected PDF: {contentForm.pdf.name}</p>
+                        )}
                       </>
                     )}
 

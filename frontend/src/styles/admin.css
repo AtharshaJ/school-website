@@ -855,3 +855,44 @@ button {
     font-size: 15px;
   }
 }
+
+.admin-pdf-attachment {
+  margin-top: 20px;
+  padding: 16px;
+  background: #F1F5FA;
+  border: 1px solid #D8E1EC;
+  border-radius: 10px;
+}
+
+.admin-pdf-attachment>span {
+  display: block;
+  font-weight: 600;
+  color: #0A1D37;
+  margin-bottom: 12px;
+}
+
+.admin-pdf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+
+.admin-pdf-actions a {
+  display: inline-block;
+  padding: 9px 18px;
+  background: #E8EEF6;
+  color: #173E70;
+  border: 1px solid #D5DFEC;
+  text-decoration: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.admin-pdf-actions a:hover {
+  background: #D8BD83;
+  color: #0A1D37;
+  border-color: #D8BD83;
+}
