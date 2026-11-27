@@ -65,9 +65,9 @@ function SiteNavigation() {
               News & Events
             </Link>
 
-            <Link to="/academics" onClick={closeMenu}>
+            <Link to="/achievements" onClick={closeMenu}>
               <span>04</span>
-              Academics & Achievments
+              Achievments
             </Link>
 
             <Link to="/history" onClick={closeMenu}><span>05</span>History</Link>

@@ -19,7 +19,6 @@ function News() {
     const [error, setError] = useState('')
     const [currentPage, setCurrentPage] = useState(1)
     const [selectedArticle, setSelectedArticle] = useState(null)
-
     const articlesPerPage = 6
 
 
@@ -132,7 +131,10 @@ function News() {
             <section className="news-content">
                 {selectedArticle ? (
                     /* Full Article View */
-                    <div className="news-article-detail">
+                    <div
+                        key={`article-${selectedArticle.id}`}
+                        className="news-article-detail news-view-enter"
+                    >
                         <button
                             className="news-back-button"
                             onClick={() => setSelectedArticle(null)}
@@ -214,7 +216,10 @@ function News() {
                         </div>
                     </div>
                 ) : (
-                    <>
+                    <div
+                        key="news-list"
+                        className="news-list-view news-view-enter"
+                    >
                         <div className="news-heading">
                             <p>STAY CONNECTED</p>
                             <h2>Latest From Our School</h2>
@@ -349,7 +354,7 @@ function News() {
                                 )}
                             </>
                         )}
-                    </>
+                    </div>
                 )}
             </section>
 

@@ -684,3 +684,23 @@
         text-align: center;
     }
 }
+
+/* ==============================
+   NEWS VIEW TRANSITION
+============================== */
+
+@keyframes newsViewEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.news-view-enter {
+    animation: newsViewEnter 0.6s ease-in-out both;
+}

@@ -76,7 +76,7 @@ function App() {
           <Route path="/school-song" element={<SchoolSong />} />
           <Route path="/history" element={<History />} />
           <Route path="/news" element={<News />} />
-          <Route path="/academics" element={<Academics />} />
+          <Route path="/achievements" element={<Academics />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/admin" element={<Navigate to="/" replace />} />
         </Routes>
