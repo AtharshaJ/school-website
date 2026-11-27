@@ -1,8 +1,9 @@
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { doc, onSnapshot } from 'firebase/firestore'
 import { db } from '../firebase/firebase'
 import '../styles/school-statistics.css'
+
 import {
     GraduationCap,
     Users,
@@ -14,6 +15,17 @@ import {
 function SchoolStatistics() {
     const [statistics, setStatistics] = useState(null)
 
+    const [animatedCounts, setAnimatedCounts] = useState({
+        students: 0,
+        staff: 0,
+        olPassRate: 0,
+        universityEntrance: 0,
+        scholarshipPassRate: 0,
+    })
+
+    const sectionRef = useRef(null)
+
+    // Listen to Firestore in real time
     useEffect(() => {
         const statisticsRef = doc(db, 'schoolStatistics', 'current')
 
@@ -21,8 +33,13 @@ function SchoolStatistics() {
             statisticsRef,
             (snapshot) => {
                 if (snapshot.exists()) {
-                    setStatistics(snapshot.data())
+                    const data = snapshot.data()
+
+                    console.log('Firestore statistics received:', data)
+
+                    setStatistics(data)
                 } else {
+                    console.log('Statistics document does not exist')
                     setStatistics({})
                 }
             },
@@ -35,41 +52,107 @@ function SchoolStatistics() {
         return () => unsubscribe()
     }, [])
 
+    // Animate all five statistics
+    useEffect(() => {
+        if (statistics === null || !sectionRef.current) return
+
+        const targets = {
+            students: Number(statistics.students) || 0,
+            staff: Number(statistics.staff) || 0,
+            olPassRate: Number(statistics.olPassRate) || 0,
+            universityEntrance: Number(statistics.universityEntrance) || 0,
+            scholarshipPassRate: Number(statistics.scholarshipPassRate) || 0,
+        }
+
+        let animationFrame
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries[0].isIntersecting) {
+                    const duration = 1800
+                    const startTime = performance.now()
+
+                    const animate = (currentTime) => {
+                        const progress = Math.min(
+                            (currentTime - startTime) / duration,
+                            1
+                        )
+
+                        const easedProgress = 1 - Math.pow(1 - progress, 3)
+
+                        setAnimatedCounts({
+                            students: Math.round(targets.students * easedProgress),
+                            staff: Math.round(targets.staff * easedProgress),
+                            olPassRate: Number((targets.olPassRate * easedProgress).toFixed(2)),
+                            universityEntrance: Number((targets.universityEntrance * easedProgress).toFixed(2)),
+                            scholarshipPassRate: Number((targets.scholarshipPassRate * easedProgress).toFixed(2)),
+                        })
+
+                        if (progress < 1) {
+                            animationFrame = requestAnimationFrame(animate)
+                        }
+                    }
+
+                    animationFrame = requestAnimationFrame(animate)
+
+                    // Animate only once when the section first becomes visible
+                    observer.disconnect()
+                }
+            },
+            {
+                threshold: 0.25
+            }
+
+
+        )
+
+
+
+        observer.observe(sectionRef.current)
+
+        return () => {
+            observer.disconnect()
+            cancelAnimationFrame(animationFrame)
+        }
+
+
+    }, [statistics])
+
     const cards = [
         {
             icon: GraduationCap,
             label: 'Enrolled Students',
-            value: statistics?.students,
-            suffix: ''
+            value: animatedCounts.students,
+            suffix: '+'
         },
         {
             icon: Users,
             label: 'Teaching & Non-teaching Staff',
-            value: statistics?.staff,
-            suffix: ''
+            value: animatedCounts.staff,
+            suffix: '+'
         },
         {
             icon: BookOpen,
             label: 'O/L Pass Rate',
-            value: statistics?.olPassRate,
+            value: animatedCounts.olPassRate,
             suffix: '%'
         },
         {
             icon: University,
             label: 'University Entrance',
-            value: statistics?.universityEntrance,
+            value: animatedCounts.universityEntrance,
             suffix: '%'
         },
         {
             icon: Award,
             label: 'Grade 5 Scholarship Pass Rate',
-            value: statistics?.scholarshipPassRate,
+            value: animatedCounts.scholarshipPassRate,
             suffix: '%'
         }
     ]
 
     return (
-        <section className="school-statistics">
+        <section className="school-statistics" ref={sectionRef}>
             <div className="statistics-heading">
                 <p>OUR SCHOOL IN NUMBERS</p>
                 <h2>School at a Glance</h2>
@@ -86,9 +169,10 @@ function SchoolStatistics() {
                         </div>
 
                         <h3>
-                            {card.value !== undefined && card.value !== null
-                                ? `${card.value}${card.suffix}`
-                                : '—'}
+                            {card.value.toLocaleString(undefined, {
+                                maximumFractionDigits: 2
+                            })}
+                            {card.suffix}
                         </h3>
 
                         <p>{card.label}</p>

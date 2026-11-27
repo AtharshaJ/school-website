@@ -896,3 +896,116 @@ button {
   color: #0A1D37;
   border-color: #D8BD83;
 }
+
+/* ================================
+   SCHOOL STATISTICS ADMIN
+================================ */
+
+.admin-statistics-page {
+  padding: 25px;
+  animation: fadeIn 0.3s ease;
+}
+
+.admin-statistics-page .admin-page-heading {
+  margin-bottom: 28px;
+}
+
+.admin-statistics-page .admin-page-heading h2 {
+  color: #123B68;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.admin-statistics-page .admin-page-heading p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.admin-statistics-form {
+  max-width: 850px;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e5dccb;
+  border-top: 4px solid #A1844F;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(10, 29, 55, 0.06);
+}
+
+.statistics-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.statistics-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: #173e70;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.statistics-form-grid input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d7dfeb;
+  border-radius: 7px;
+  background: #f8fafc;
+  color: #173e70;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.statistics-form-grid input:focus {
+  border-color: #A1844F;
+  box-shadow: 0 0 0 3px rgba(161, 132, 79, 0.12);
+}
+
+.admin-statistics-form>button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 7px;
+  background: #123B68;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.admin-statistics-form>button:hover:not(:disabled) {
+  background: #A1844F;
+  transform: translateY(-2px);
+}
+
+.admin-statistics-form>button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.admin-statistics-form .admin-form-error {
+  margin-bottom: 20px;
+  padding: 12px 15px;
+  border-radius: 7px;
+  background: #fff1f0;
+  color: #b42318;
+  font-size: 14px;
+}
+
+@media (max-width: 650px) {
+  .admin-statistics-page {
+    padding: 15px;
+  }
+
+  .admin-statistics-form {
+    padding: 20px;
+  }
+
+  .statistics-form-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}

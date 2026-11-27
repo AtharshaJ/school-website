@@ -3,9 +3,11 @@ import { useEffect, useState } from 'react'
 import {
   collection,
   getDocs,
+  getDoc,
   addDoc,
   updateDoc,
   deleteDoc,
+  setDoc,
   doc,
   serverTimestamp,
 } from 'firebase/firestore'
@@ -26,6 +28,14 @@ const emptyForm = {
   content: '',
   platform: 'Facebook',
   postUrl: '',
+}
+
+const emptyStatistics = {
+  students: '',
+  staff: '',
+  olPassRate: '',
+  universityEntrance: '',
+  scholarshipPassRate: '',
 }
 
 function Admin() {
@@ -53,6 +63,11 @@ function Admin() {
   const [contentError, setContentError] = useState('')
   const [uploadingImage, setUploadingImage] = useState(false)
   const [uploadingPdf, setUploadingPdf] = useState(false)
+
+  const [statisticsForm, setStatisticsForm] = useState(emptyStatistics)
+  const [loadingStatistics, setLoadingStatistics] = useState(false)
+  const [savingStatistics, setSavingStatistics] = useState(false)
+  const [statisticsError, setStatisticsError] = useState('')
   // ==============================
   // PAGINATION
   // ==============================
@@ -109,6 +124,104 @@ function Admin() {
     loadContent()
   }, [])
 
+
+  useEffect(() => {
+    if (activePage !== 'School Statistics') return
+
+    const loadStatistics = async () => {
+      try {
+        setLoadingStatistics(true)
+        setStatisticsError('')
+
+        const snapshot = await getDoc(
+          doc(db, 'schoolStatistics', 'current')
+        )
+
+        if (snapshot.exists()) {
+          const data = snapshot.data()
+
+          setStatisticsForm({
+            students: data.students ?? '',
+            staff: data.staff ?? '',
+            olPassRate: data.olPassRate ?? '',
+            universityEntrance: data.universityEntrance ?? '',
+            scholarshipPassRate: data.scholarshipPassRate ?? '',
+          })
+        } else {
+          setStatisticsForm(emptyStatistics)
+        }
+      } catch (error) {
+        console.error('Error loading school statistics:', error)
+        setStatisticsError('Unable to load school statistics.')
+      } finally {
+        setLoadingStatistics(false)
+      }
+    }
+
+    loadStatistics()
+  }, [activePage])
+
+  const handleSaveStatistics = async (e) => {
+    e.preventDefault()
+
+    const percentageFields = [
+      'olPassRate',
+      'universityEntrance',
+      'scholarshipPassRate',
+    ]
+
+    const numberFields = ['students', 'staff']
+
+    // Validate student and staff counts
+    for (const field of numberFields) {
+      const value = statisticsForm[field]
+
+      if (value === '' || !Number.isInteger(Number(value)) || Number(value) < 0) {
+        setStatisticsError('Student and staff counts must be valid non-negative whole numbers.')
+        return
+      }
+    }
+
+    // Validate percentage values
+    for (const field of percentageFields) {
+      const value = statisticsForm[field]
+
+      if (
+        value === '' ||
+        !Number.isFinite(Number(value)) ||
+        Number(value) < 0 ||
+        Number(value) > 100
+      ) {
+        setStatisticsError('Pass rates and university entrance must be between 0 and 100.')
+        return
+      }
+    }
+
+    try {
+      setSavingStatistics(true)
+      setStatisticsError('')
+
+      await setDoc(
+        doc(db, 'schoolStatistics', 'current'),
+        {
+          students: Number(statisticsForm.students),
+          staff: Number(statisticsForm.staff),
+          olPassRate: Number(statisticsForm.olPassRate),
+          universityEntrance: Number(statisticsForm.universityEntrance),
+          scholarshipPassRate: Number(statisticsForm.scholarshipPassRate),
+          updatedAt: serverTimestamp(),
+        },
+        { merge: true }
+      )
+
+      alert('School statistics updated successfully!')
+    } catch (error) {
+      console.error('Error saving school statistics:', error)
+      setStatisticsError('Unable to save school statistics. Please try again.')
+    } finally {
+      setSavingStatistics(false)
+    }
+  }
 
   const articlesPerPage = 6
 
@@ -1300,6 +1413,127 @@ function Admin() {
                 </div>
               )}
 
+            </div>
+          )}
+
+          {activePage === 'School Statistics' && (
+            <div className="admin-statistics-page">
+              <div className="admin-page-heading">
+                <div>
+                  <h2>School Statistics</h2>
+                  <p>Update the statistics displayed on the school homepage.</p>
+                </div>
+              </div>
+
+              {loadingStatistics ? (
+                <p>Loading school statistics...</p>
+              ) : (
+                <form
+                  className="admin-statistics-form"
+                  onSubmit={handleSaveStatistics}
+                >
+                  {statisticsError && (
+                    <p className="admin-form-error">{statisticsError}</p>
+                  )}
+
+                  <div className="statistics-form-grid">
+                    <label>
+                      Enrolled Students
+                      <input
+                        type="number"
+                        min="0"
+                        step="1"
+                        value={statisticsForm.students}
+                        onChange={(e) =>
+                          setStatisticsForm({
+                            ...statisticsForm,
+                            students: e.target.value,
+                          })
+                        }
+                        required
+                      />
+                    </label>
+
+                    <label>
+                      Teaching & Non-teaching Staff
+                      <input
+                        type="number"
+                        min="0"
+                        step="1"
+                        value={statisticsForm.staff}
+                        onChange={(e) =>
+                          setStatisticsForm({
+                            ...statisticsForm,
+                            staff: e.target.value,
+                          })
+                        }
+                        required
+                      />
+                    </label>
+
+                    <label>
+                      O/L Pass Rate (%)
+                      <input
+                        type="number"
+                        min="0"
+                        max="100"
+                        step="0.01"
+                        value={statisticsForm.olPassRate}
+                        onChange={(e) =>
+                          setStatisticsForm({
+                            ...statisticsForm,
+                            olPassRate: e.target.value,
+                          })
+                        }
+                        required
+                      />
+                    </label>
+
+                    <label>
+                      University Entrance (%)
+                      <input
+                        type="number"
+                        min="0"
+                        max="100"
+                        step="0.01"
+                        value={statisticsForm.universityEntrance}
+                        onChange={(e) =>
+                          setStatisticsForm({
+                            ...statisticsForm,
+                            universityEntrance: e.target.value,
+                          })
+                        }
+                        required
+                      />
+                    </label>
+
+                    <label>
+                      Grade 5 Scholarship Pass Rate (%)
+                      <input
+                        type="number"
+                        min="0"
+                        max="100"
+                        step="0.01"
+                        value={statisticsForm.scholarshipPassRate}
+                        onChange={(e) =>
+                          setStatisticsForm({
+                            ...statisticsForm,
+                            scholarshipPassRate: e.target.value,
+                          })
+                        }
+                        required
+                      />
+                    </label>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={savingStatistics}
+                  >
+                    {savingStatistics ? 'Saving...' : 'Save Statistics'}
+                  </button>
+                </form>
+              )}
             </div>
           )}
 
