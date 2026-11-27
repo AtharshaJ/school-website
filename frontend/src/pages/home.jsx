@@ -7,6 +7,7 @@ import IdentitySection from '../components/IdentitySection'
 import SiteNavigation from '../components/SiteNavigation'
 import SiteFooter from '../components/SiteFooter'
 import SiteHeader from '../components/SiteHeader'
+import SchoolStatistics from '../components/SchoolStatistics'
 
 
 function Home() {
@@ -15,10 +16,10 @@ function Home() {
   const welcomeRef = useRef(null)
 
   const lightRef = useRef(null)
-const titleRef = useRef(null)
-const lineRef = useRef(null)
+  const titleRef = useRef(null)
+  const lineRef = useRef(null)
 
-  
+
 
   // Opening animation
   useEffect(() => {
@@ -36,45 +37,45 @@ const lineRef = useRef(null)
         y: 35,
       })
 
-     timeline
+      timeline
 
-  // Golden light appears
-  .to(lightRef.current, {
-    opacity: 1,
-    scale: 1.2,
-    duration: 1.5,
-    ease: 'power2.out',
-  })
+        // Golden light appears
+        .to(lightRef.current, {
+          opacity: 1,
+          scale: 1.2,
+          duration: 1.5,
+          ease: 'power2.out',
+        })
 
-  // Towards the Light appears
-  .fromTo(titleRef.current,
-    {
-      opacity: 0,
-      y: 35,
-      letterSpacing: '14px',
-    },
-    {
-      opacity: 1,
-      y: 0,
-      letterSpacing: '7px',
-      duration: 1.4,
-      ease: 'power3.out',
-    },
-    '-=1'
-  )
+        // Towards the Light appears
+        .fromTo(titleRef.current,
+          {
+            opacity: 0,
+            y: 35,
+            letterSpacing: '14px',
+          },
+          {
+            opacity: 1,
+            y: 0,
+            letterSpacing: '7px',
+            duration: 1.4,
+            ease: 'power3.out',
+          },
+          '-=1'
+        )
 
-  // Golden underline expands
-  .to(lineRef.current, {
-    width: '120px',
-    duration: 1,
-    ease: 'power3.out',
-  }, '-=0.4')
+        // Golden underline expands
+        .to(lineRef.current, {
+          width: '120px',
+          duration: 1,
+          ease: 'power3.out',
+        }, '-=0.4')
 
-  // Brief pause before leaving
-  .to({}, { duration: 1 })
+        // Brief pause before leaving
+        .to({}, { duration: 1 })
 
-  // Motto disappears
-  .to(mottoRef.current, {
+        // Motto disappears
+        .to(mottoRef.current, {
           opacity: 0,
           y: -25,
           duration: 0.8,
@@ -100,16 +101,16 @@ const lineRef = useRef(null)
     return () => ctx.revert()
   }, [])
 
-  
 
- 
+
+
 
   return (
-    
+
     <main className="homepage">
 
-    <SiteHeader />
-     
+      <SiteHeader />
+
 
       {/* School homepage */}
       <section className="hero" id="home">
@@ -124,10 +125,10 @@ const lineRef = useRef(null)
           </p>
 
           <h1>
-  WELCOME TO
-  <span>VEERAGATHTHIPPILLAI</span>
-  <span>MAHA VIDYALAYAM</span>
-</h1>
+            WELCOME TO
+            <span>VEERAGATHTHIPPILLAI</span>
+            <span>MAHA VIDYALAYAM</span>
+          </h1>
 
           <p className="welcome-description">
             Inspiring generations. Building a brighter future.
@@ -138,31 +139,31 @@ const lineRef = useRef(null)
       </section>
 
       <IdentitySection />
+      <SchoolStatistics />
 
-     
 
-  
-     
-    
+
+
+
 
       {/* Initial motto screen */}
       <div className="intro-screen" ref={introRef}>
 
-     <div className="motto-container" ref={mottoRef}>
+        <div className="motto-container" ref={mottoRef}>
 
-  <div className="motto-light" ref={lightRef}></div>
+          <div className="motto-light" ref={lightRef}></div>
 
-  <h2 className="motto-title" ref={titleRef}>
-    TOWARDS
-    <span>THE LIGHT</span>
-  </h2>
+          <h2 className="motto-title" ref={titleRef}>
+            TOWARDS
+            <span>THE LIGHT</span>
+          </h2>
 
-  <div className="motto-line" ref={lineRef}></div>
+          <div className="motto-line" ref={lineRef}></div>
 
-</div>
+        </div>
 
       </div>
-   <SiteFooter />
+      <SiteFooter />
     </main>
   )
 }
