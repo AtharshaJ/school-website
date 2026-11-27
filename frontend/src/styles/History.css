@@ -1,4 +1,3 @@
-
 /* ==============================
    HISTORY PAGE
 ============================== */
@@ -25,9 +24,9 @@
 
   text-align: center;
 
-  background-image: url('/history.png');
+  background-image: url('/history.jpg');
   background-size: cover;
- background-position: center 25%;
+  background-position: center 5%;
   background-repeat: no-repeat;
 }
 
@@ -35,12 +34,10 @@
   position: absolute;
   inset: 0;
 
-  background: linear-gradient(
-    to right,
-    rgba(10, 29, 55, 0.85),
-    rgba(10, 29, 55, 0.55),
-    rgba(10, 29, 55, 0.35)
-  );
+  background: linear-gradient(to right,
+      rgba(10, 29, 55, 0.85),
+      rgba(10, 29, 55, 0.55),
+      rgba(10, 29, 55, 0.35));
 }
 
 .history-hero-content {
@@ -49,7 +46,7 @@
   color: white;
 }
 
-.history-hero-content > p {
+.history-hero-content>p {
   color: #D8BD83;
   font-size: 12px;
   letter-spacing: 5px;
@@ -81,7 +78,7 @@
 }
 
 .history-label,
-.history-section-heading > p {
+.history-section-heading>p {
   color: #A1844F;
   font-size: 12px;
   letter-spacing: 4px;
@@ -139,7 +136,7 @@
   border-radius: 0 12px 12px 0;
 }
 
-.timeline-item > span {
+.timeline-item>span {
   font-family: Georgia, serif;
   font-size: 30px;
   color: #A1844F;
@@ -174,7 +171,7 @@
     padding: 100px 20px;
   }
 
-  .history-hero-content > p {
+  .history-hero-content>p {
     font-size: 10px;
     letter-spacing: 3px;
   }
@@ -201,7 +198,7 @@
     padding: 22px 18px;
   }
 
-  .timeline-item > span {
+  .timeline-item>span {
     font-size: 24px;
   }
 
