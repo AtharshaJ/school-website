@@ -126,7 +126,7 @@ function Admin() {
 
 
   useEffect(() => {
-    if (activePage !== 'School Statistics') return
+    if (activePage !== 'Statistics') return
 
     const loadStatistics = async () => {
       try {
@@ -650,10 +650,7 @@ function Admin() {
             {[
               'Dashboard',
               'Manage Content',
-              'School Statistics',
-              'Photo Gallery',
-              'Related Links',
-              'Contact Details',
+              'Statistics',
             ].map((item, index) => (
               <button
                 key={item}
@@ -724,14 +721,9 @@ function Admin() {
                   <span>School achievements</span>
                 </div>
 
-                <div className="admin-stat-card">
-                  <p>Gallery Photos</p>
-                  <h2>0</h2>
-                  <span>Uploaded photographs</span>
-                </div>
+
 
               </div>
-
               <div className="admin-quick-actions">
                 <h2>Quick Actions</h2>
 
@@ -756,9 +748,9 @@ function Admin() {
                   </button>
 
                   <button
-                    onClick={() => navigateTo('Photo Gallery')}
+                    onClick={() => navigateTo('Statistics')}
                   >
-                    + Upload Photos
+                    Manage School Statistics →
                   </button>
 
                 </div>
@@ -1035,14 +1027,8 @@ function Admin() {
                                   getFormatLabel(article.postFormat)}
                               </h2>
 
-                              {/* IMAGE BELOW HEADING */}
 
-                              {article.imagePreview && (
-                                <img
-                                  src={article.imagePreview}
-                                  alt={article.title || 'School poster'}
-                                />
-                              )}
+
 
                               <p className="admin-article-date">
                                 {article.date}
@@ -1416,11 +1402,11 @@ function Admin() {
             </div>
           )}
 
-          {activePage === 'School Statistics' && (
+          {activePage === 'Statistics' && (
             <div className="admin-statistics-page">
               <div className="admin-page-heading">
                 <div>
-                  <h2>School Statistics</h2>
+                  <h2>Statistics</h2>
                   <p>Update the statistics displayed on the school homepage.</p>
                 </div>
               </div>
