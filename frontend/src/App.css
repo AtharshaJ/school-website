@@ -50,9 +50,10 @@
 }
 
 /* Lighter overlay on tablets and mobile only */
+/* Remove dark overlay on tablets and mobile */
 @media (max-width: 1024px) {
   .hero-overlay {
-    background: rgba(10, 29, 55, 0.15);
+    background: none;
   }
 }
 
