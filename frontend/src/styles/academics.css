@@ -647,3 +647,181 @@
         background-position: center 5%;
     }
 }
+
+/* ==============================
+   STUDENT ACHIEVEMENT CARDS
+============================== */
+
+.achievement-student-results {
+    margin-top: 50px;
+    padding-top: 35px;
+    border-top: 1px solid #E3EAF2;
+}
+
+.achievement-student-heading {
+    margin-bottom: 25px;
+}
+
+.achievement-student-heading>p {
+    color: #A1844F;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.achievement-student-heading h3 {
+    color: #0A1D37;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: 500;
+    margin: 0 0 10px;
+}
+
+.achievement-student-heading>span {
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.achievement-student-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.achievement-student-card {
+    min-width: 0;
+    background: white;
+    border: 1px solid #E3EAF2;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(10, 29, 55, 0.06);
+    transition: transform 0.25s ease;
+}
+
+.achievement-student-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Student photo */
+
+.achievement-student-photo,
+.achievement-student-placeholder {
+    width: 100%;
+    height: 125px;
+}
+
+.achievement-student-photo {
+    display: block;
+    object-fit: contain;
+    object-position: center;
+    background: #F1F5FA;
+}
+
+/* Default icon when there is no photo */
+
+.achievement-student-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F1F5FA;
+}
+
+.achievement-student-placeholder span {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #DCE6F1;
+    font-size: 27px;
+}
+
+/* Student information */
+
+.achievement-student-info {
+    padding: 12px;
+}
+
+.achievement-student-info h4 {
+    color: #0A1D37;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 6px;
+    overflow-wrap: anywhere;
+}
+
+.achievement-student-index {
+    color: #8A96A5;
+    font-size: 10px;
+    margin: 0 0 9px;
+}
+
+/* Result */
+
+.achievement-student-result {
+    display: inline-block;
+    max-width: 100%;
+    background: #F1F5FA;
+    color: #173E70;
+    border-left: 3px solid #C5A66B;
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .achievement-student-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .achievement-student-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .achievement-student-photo,
+    .achievement-student-placeholder {
+        height: 115px;
+    }
+
+    .achievement-student-info {
+        padding: 10px;
+    }
+
+    .achievement-student-info h4 {
+        font-size: 12px;
+    }
+
+    .achievement-student-result {
+        font-size: 11px;
+        padding: 6px 8px;
+    }
+
+    .achievement-student-heading h3 {
+        font-size: 23px;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .achievement-student-card {
+        transition: none;
+    }
+
+    .achievement-student-card:hover {
+        transform: none;
+    }
+}

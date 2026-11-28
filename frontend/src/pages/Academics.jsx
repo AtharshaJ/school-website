@@ -17,9 +17,29 @@ function Academics() {
 
     const [achievements, setAchievements] = useState([])
     const [activeCategory, setActiveCategory] = useState('All')
+
+    const [currentPage, setCurrentPage] = useState(1)
+
+    const achievementsPerPage = 6
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
     const [selectedAchievement, setSelectedAchievement] = useState(null)
+
+    const filteredAchievements = achievements.filter((item) =>
+        activeCategory === 'All' ||
+        item.achievementType === activeCategory
+    )
+
+    const totalPages = Math.ceil(
+        filteredAchievements.length / achievementsPerPage
+    )
+
+    const startIndex = (currentPage - 1) * achievementsPerPage
+
+    const displayedAchievements = filteredAchievements.slice(
+        startIndex,
+        startIndex + achievementsPerPage
+    )
 
     useEffect(() => {
         setLoading(true)
@@ -129,6 +149,74 @@ function Academics() {
                                 </div>
                             )}
 
+                            {/* STUDENT RESULTS */}
+
+                            {selectedAchievement.studentResults?.length > 0 && (
+                                <section className="achievement-student-results">
+
+                                    <div className="achievement-student-heading">
+                                        <p>
+                                            {selectedAchievement.achievementType === 'Academics'
+                                                ? 'ACADEMIC EXCELLENCE'
+                                                : 'SPORTING EXCELLENCE'}
+                                        </p>
+
+                                        <h3>
+                                            {selectedAchievement.achievementType === 'Academics'
+                                                ? 'Outstanding Student Results'
+                                                : 'Outstanding Student Achievements'}
+                                        </h3>
+
+                                        <span>
+                                            Celebrating the students behind this achievement.
+                                        </span>
+                                    </div>
+
+                                    <div className="achievement-student-grid">
+
+                                        {selectedAchievement.studentResults.map((student, index) => (
+                                            <article
+                                                className="achievement-student-card"
+                                                key={index}
+                                            >
+
+                                                {student.photoUrl ? (
+                                                    <img
+                                                        src={student.photoUrl}
+                                                        alt={student.name}
+                                                        className="achievement-student-photo"
+                                                        loading="lazy"
+                                                    />
+                                                ) : (
+                                                    <div className="achievement-student-placeholder">
+                                                        <span>👤</span>
+                                                    </div>
+                                                )}
+
+                                                <div className="achievement-student-info">
+
+                                                    <h4>{student.name}</h4>
+
+                                                    {student.indexNumber && (
+                                                        <p className="achievement-student-index">
+                                                            Index No: {student.indexNumber}
+                                                        </p>
+                                                    )}
+
+                                                    <div className="achievement-student-result">
+                                                        {student.result}
+                                                    </div>
+
+                                                </div>
+
+                                            </article>
+                                        ))}
+
+                                    </div>
+
+                                </section>
+                            )}
+
                             {selectedAchievement.pdfUrl && (
                                 <div className="achievement-pdf-attachment">
 
@@ -184,7 +272,10 @@ function Academics() {
                                     className={
                                         activeCategory === category ? 'active' : ''
                                     }
-                                    onClick={() => setActiveCategory(category)}
+                                    onClick={() => {
+                                        setActiveCategory(category)
+                                        setCurrentPage(1)
+                                    }}
                                 >
                                     {category}
                                 </button>
@@ -206,69 +297,116 @@ function Academics() {
                         {!loading && !error && (
                             <>
                                 <div className="achievements-grid">
-                                    {achievements
-                                        .filter((item) =>
-                                            activeCategory === 'All' ||
-                                            item.achievementType === activeCategory
-                                        )
-                                        .map((item) => (
-                                            <article
-                                                className="achievement-card"
-                                                key={item.id}
-                                                onClick={() => setSelectedAchievement(item)}
-                                            >
-                                                {item.imageUrl && (
-                                                    <div className="achievement-card-image">
-                                                        <img
-                                                            src={item.imageUrl}
-                                                            alt={item.title || 'School achievement'}
-                                                            loading="lazy"
-                                                        />
-                                                    </div>
+                                    {displayedAchievements.map((item) => (
+                                        <article
+                                            className="achievement-card"
+                                            key={item.id}
+                                            onClick={() => setSelectedAchievement(item)}
+                                        >
+                                            {item.imageUrl && (
+                                                <div className="achievement-card-image">
+                                                    <img
+                                                        src={item.imageUrl}
+                                                        alt={item.title || 'School achievement'}
+                                                        loading="lazy"
+                                                    />
+                                                </div>
+                                            )}
+
+                                            <div className="achievement-card-content">
+                                                <span className="achievement-category">
+                                                    {item.achievementType}
+                                                </span>
+
+                                                {item.date && (
+                                                    <p className="achievement-date">
+                                                        {item.date}
+                                                    </p>
                                                 )}
 
-                                                <div className="achievement-card-content">
-                                                    <span className="achievement-category">
-                                                        {item.achievementType}
-                                                    </span>
+                                                <h3>{item.title}</h3>
 
-                                                    {item.date && (
-                                                        <p className="achievement-date">
-                                                            {item.date}
-                                                        </p>
-                                                    )}
+                                                {item.content && (
+                                                    <p className="achievement-excerpt">
+                                                        {item.content.length > 140
+                                                            ? `${item.content.slice(0, 140)}...`
+                                                            : item.content}
+                                                    </p>
+                                                )}
 
-                                                    <h3>{item.title}</h3>
-
-                                                    {item.content && (
-                                                        <p className="achievement-excerpt">
-                                                            {item.content.length > 140
-                                                                ? `${item.content.slice(0, 140)}...`
-                                                                : item.content}
-                                                        </p>
-                                                    )}
-
-                                                    <span className="achievement-read-more">
-                                                        View Achievement →
-                                                    </span>
-                                                </div>
-                                            </article>
-                                        ))}
+                                                <span className="achievement-read-more">
+                                                    View Achievement →
+                                                </span>
+                                            </div>
+                                        </article>
+                                    ))}
                                 </div>
 
-                                {achievements.filter((item) =>
-                                    activeCategory === 'All' ||
-                                    item.achievementType === activeCategory
-                                ).length === 0 && (
-                                        <div className="achievements-message">
-                                            <div className="achievement-icon">✦</div>
-                                            <h3>No Achievements Yet</h3>
-                                            <p>
-                                                Achievements will be displayed here
-                                                as they are published.
-                                            </p>
-                                        </div>
-                                    )}
+                                {/* PAGINATION */}
+
+                                {totalPages > 1 && (
+                                    <div className="public-achievement-pagination">
+
+                                        <button
+                                            disabled={currentPage === 1}
+                                            onClick={() => {
+                                                setCurrentPage((previous) => previous - 1)
+                                                window.scrollTo({
+                                                    top: document.querySelector('.achievements-section')?.offsetTop || 0,
+                                                    behavior: 'smooth',
+                                                })
+                                            }}
+                                        >
+                                            ← Previous
+                                        </button>
+
+                                        {Array.from(
+                                            { length: totalPages },
+                                            (_, index) => index + 1
+                                        ).map((page) => (
+                                            <button
+                                                key={page}
+                                                className={currentPage === page ? 'active' : ''}
+                                                onClick={() => {
+                                                    setCurrentPage(page)
+                                                    window.scrollTo({
+                                                        top: document.querySelector('.achievements-section')?.offsetTop || 0,
+                                                        behavior: 'smooth',
+                                                    })
+                                                }}
+                                            >
+                                                {page}
+                                            </button>
+                                        ))}
+
+                                        <button
+                                            disabled={currentPage === totalPages}
+                                            onClick={() => {
+                                                setCurrentPage((previous) => previous + 1)
+                                                window.scrollTo({
+                                                    top: document.querySelector('.achievements-section')?.offsetTop || 0,
+                                                    behavior: 'smooth',
+                                                })
+                                            }}
+                                        >
+                                            Next →
+                                        </button>
+
+                                    </div>
+                                )}
+
+
+
+                                {filteredAchievements.length === 0 && (
+                                    <div className="achievements-message">
+                                        <div className="achievement-icon">✦</div>
+                                        <h3>No Achievements Yet</h3>
+                                        <p>
+                                            Achievements will be displayed here
+                                            as they are published.
+                                        </p>
+                                    </div>
+                                )}
                             </>
                         )}
                     </div>

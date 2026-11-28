@@ -17,6 +17,7 @@ import { uploadToCloudinary } from '../utils/uploadToCloudinary'
 import { uploadPdfToCloudinary } from '../utils/uploadPdfToCloudinary'
 import { CLOUDINARY_DELETE_WORKER_URL } from '../cloudinary'
 
+
 const emptyForm = {
   postFormat: 'Article',
   title: '',
@@ -28,6 +29,7 @@ const emptyForm = {
   content: '',
   platform: 'Facebook',
   postUrl: '',
+  studentResults: [],
 }
 
 const emptyStatistics = {
@@ -296,6 +298,48 @@ function Admin() {
     setCurrentPage(1)
   }
 
+
+
+  // ==============================
+  // STUDENT RESULT HELPERS
+  // ==============================
+
+  const addStudentResult = () => {
+    setContentForm((previous) => ({
+      ...previous,
+      studentResults: [
+        ...(previous.studentResults || []),
+        {
+          name: '',
+          indexNumber: '',
+          result: '',
+          photo: null,
+          photoUrl: '',
+        },
+      ],
+    }))
+  }
+
+  const updateStudentResult = (index, field, value) => {
+    setContentForm((previous) => ({
+      ...previous,
+      studentResults: previous.studentResults.map((student, i) =>
+        i === index
+          ? { ...student, [field]: value }
+          : student
+      ),
+    }))
+  }
+
+  const removeStudentResult = (index) => {
+    setContentForm((previous) => ({
+      ...previous,
+      studentResults: previous.studentResults.filter(
+        (_, i) => i !== index
+      ),
+    }))
+  }
+
   // ==============================
   // SAVE CONTENT
   // ==============================
@@ -308,23 +352,46 @@ function Admin() {
 
     const format = contentForm.postFormat
 
+
     // Validate article
     if (format === 'Article') {
+      const hasStudentResults =
+        contentForm.category === 'Achievements' &&
+        ['Academics', 'Sports'].includes(contentForm.achievementType) &&
+        (contentForm.studentResults || []).length > 0
+
       if (
         !contentForm.title.trim() ||
         !contentForm.date ||
-        !contentForm.content.trim()
+        (!contentForm.content.trim() && !hasStudentResults)
       ) {
-        alert('Please enter the title, date and article content.')
+        alert('Please enter the title, date and article content or student results.')
         return
       }
     }
+
 
     // Find existing article when editing
     const existingArticle = [
       ...newsArticles,
       ...achievementArticles,
     ].find((article) => article.id === editingNewsId)
+
+
+    const isAcademicAchievement =
+      contentForm.category === 'Achievements' &&
+      ['Academics', 'Sports'].includes(contentForm.achievementType)
+
+    if (
+      isAcademicAchievement &&
+      (contentForm.studentResults || []).some(
+        (student) => !student.name.trim() || !student.result.trim()
+      )
+    ) {
+      alert('Please enter a student name and result for every student card.')
+      return
+    }
+
 
     // Validate poster
     if (
@@ -374,6 +441,44 @@ function Admin() {
         }
       }
 
+
+      // Upload student photos and prepare student results
+      let savedStudentResults = []
+
+      if (
+        contentForm.category === 'Achievements' &&
+        ['Academics', 'Sports'].includes(contentForm.achievementType)
+      ) {
+        try {
+          setUploadingImage(true)
+
+          savedStudentResults = await Promise.all(
+            (contentForm.studentResults || []).map(async (student) => {
+              let photoUrl = student.photoUrl || ''
+              let photoPublicId = student.photoPublicId || ''
+
+              if (student.photo) {
+                const uploadedPhoto = await uploadToCloudinary(student.photo)
+
+                photoUrl = uploadedPhoto.imageUrl
+                photoPublicId = uploadedPhoto.publicId
+              }
+
+              return {
+                name: student.name.trim(),
+                indexNumber: student.indexNumber.trim(),
+                result: student.result.trim(),
+                photoUrl,
+                photoPublicId,
+              }
+            })
+          )
+        } finally {
+          setUploadingImage(false)
+        }
+      }
+
+
       // Upload PDF if a new PDF is selected
       if (contentForm.pdf) {
         try {
@@ -392,6 +497,9 @@ function Admin() {
         date: contentForm.date,
         content: contentForm.content.trim(),
         platform: contentForm.platform,
+
+        studentResults: savedStudentResults,
+
         postUrl: contentForm.postUrl.trim(),
 
         imageUrl:
@@ -805,6 +913,10 @@ function Admin() {
                       <p>{previewNews.content}</p>
                     )}
 
+
+
+
+
                     {previewNews.pdfUrl && (
                       <div className="admin-pdf-attachment">
                         <span>📄 Attached Document</span>
@@ -845,6 +957,61 @@ function Admin() {
                     {previewNews.content}
                   </div>
                 )}
+
+                {/* STUDENT RESULT CARDS */}
+
+                {previewNews.category === 'Achievements' &&
+                  ['Academics', 'Sports'].includes(previewNews.achievementType) &&
+                  previewNews.studentResults?.length > 0 && (
+
+                    <div className="admin-detail-student-results">
+
+
+                      <div className="admin-detail-student-grid">
+
+                        {previewNews.studentResults.map((student, index) => (
+
+                          <div
+                            className="admin-detail-student-card"
+                            key={index}
+                          >
+
+                            {student.photoUrl ? (
+                              <img
+                                src={student.photoUrl}
+                                alt={student.name}
+                                className="admin-detail-student-photo"
+                              />
+                            ) : (
+                              <div className="admin-detail-student-placeholder">
+                                <span>👤</span>
+                              </div>
+                            )}
+
+                            <div className="admin-detail-student-info">
+
+                              <h3>{student.name}</h3>
+
+                              {student.indexNumber && (
+                                <p className="admin-detail-student-index">
+                                  Index No: {student.indexNumber}
+                                </p>
+                              )}
+
+                              <div className="admin-detail-student-result">
+                                {student.result}
+                              </div>
+
+                            </div>
+
+                          </div>
+
+                        ))}
+
+                      </div>
+
+                    </div>
+                  )}
 
                 {previewNews.pdfUrl && (
                   <div className="admin-pdf-attachment">
@@ -1257,7 +1424,16 @@ function Admin() {
                                 date: e.target.value,
                               })
                             }
-                            required={contentForm.postFormat === 'Article'}
+
+                            required={
+                              contentForm.postFormat === 'Article' &&
+                              !(
+                                contentForm.category === 'Achievements' &&
+                                ['Academics', 'Sports'].includes(contentForm.achievementType) &&
+                                contentForm.studentResults?.length > 0
+                              )
+                            }
+
                           />
                         </>
                       )}
@@ -1375,6 +1551,111 @@ function Admin() {
                         />
                       </>
                     )}
+
+
+                    {/* STUDENT RESULTS - ACADEMIC ACHIEVEMENTS */}
+
+                    {contentForm.category === 'Achievements' &&
+                      ['Academics', 'Sports'].includes(contentForm.achievementType) && (
+
+                        <div className="admin-student-results-editor">
+                          <div className="student-results-form-header">
+                            <div>
+                              <h3>Student Results</h3>
+                              <p>
+                                Add students who achieved outstanding results
+                                in this achievement category.
+                              </p>
+                            </div>
+
+                            <button
+                              type="button"
+                              className="add-student-btn"
+                              onClick={addStudentResult}
+                            >
+                              <span>+</span> Add Student
+                            </button>
+                          </div>
+
+
+
+                          {contentForm.studentResults?.length > 0 ? (
+                            <div className="student-results-form-list">
+                              {contentForm.studentResults.map((student, index) => (
+                                <div className="student-result-inputs">
+
+                                  {/* STUDENT NAME */}
+                                  <label>Student Name</label>
+                                  <input
+                                    type="text"
+                                    placeholder="Enter student name"
+                                    value={student.name}
+                                    onChange={(e) =>
+                                      updateStudentResult(index, 'name', e.target.value)
+                                    }
+                                    required
+                                  />
+
+                                  {/* INDEX NUMBER */}
+                                  <label>Index Number (Optional)</label>
+                                  <input
+                                    type="text"
+                                    placeholder="Enter index number"
+                                    value={student.indexNumber}
+                                    onChange={(e) =>
+                                      updateStudentResult(index, 'indexNumber', e.target.value)
+                                    }
+                                  />
+
+                                  {/* RESULT */}
+                                  <label>Result / Achievement</label>
+                                  <input
+                                    type="text"
+                                    placeholder="e.g. 9 A Passes / Provincial 1st Place"
+                                    value={student.result}
+                                    onChange={(e) =>
+                                      updateStudentResult(index, 'result', e.target.value)
+                                    }
+                                    required
+                                  />
+
+                                  {/* STUDENT PHOTO */}
+                                  <label>Student Photo (Optional)</label>
+                                  <input
+                                    type="file"
+                                    accept="image/*"
+                                    onChange={(e) =>
+                                      updateStudentResult(
+                                        index,
+                                        'photo',
+                                        e.target.files[0] || null
+                                      )
+                                    }
+                                  />
+
+                                  {student.photo && (
+                                    <p>Selected: {student.photo.name}</p>
+                                  )}
+
+                                  {!student.photo && student.photoUrl && (
+                                    <p>Existing student photo will be kept.</p>
+                                  )}
+
+                                </div>
+                              ))}
+                            </div>
+                          ) : (
+                            <div className="no-student-results">
+                              <span>👥</span>
+                              <p>No student results added yet.</p>
+                              <small>Click Add Student to enter student details.</small>
+                            </div>
+                          )}
+
+
+                        </div>
+                      )}
+
 
                     {/* PUBLISH */}
 
