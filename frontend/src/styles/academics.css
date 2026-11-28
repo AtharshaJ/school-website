@@ -825,3 +825,21 @@
         transform: none;
     }
 }
+
+/* ==============================
+   ACHIEVEMENTS - MOBILE LAYOUT
+============================== */
+
+@media (max-width: 600px) {
+
+    .achievements-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .achievement-card {
+        width: 100%;
+        max-width: 100%;
+    }
+
+}
