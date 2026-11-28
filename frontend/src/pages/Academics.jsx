@@ -158,13 +158,17 @@ function Academics() {
                                         <p>
                                             {selectedAchievement.achievementType === 'Academics'
                                                 ? 'ACADEMIC EXCELLENCE'
-                                                : 'SPORTING EXCELLENCE'}
+                                                : selectedAchievement.achievementType === 'Arts & Culture'
+                                                    ? 'ARTISTIC EXCELLENCE'
+                                                    : 'SPORTING EXCELLENCE'}
                                         </p>
 
                                         <h3>
                                             {selectedAchievement.achievementType === 'Academics'
                                                 ? 'Outstanding Student Results'
-                                                : 'Outstanding Student Achievements'}
+                                                : selectedAchievement.achievementType === 'Arts & Culture'
+                                                    ? 'Outstanding Arts & Culture Achievements'
+                                                    : 'Outstanding Student Achievements'}
                                         </h3>
 
                                         <span>
@@ -266,7 +270,7 @@ function Academics() {
                         </div>
 
                         <div className="achievement-filters">
-                            {['All', 'Sports', 'Academics'].map((category) => (
+                            {['All', 'Academics', 'Arts & Culture', 'Sports'].map((category) => (
                                 <button
                                     key={category}
                                     className={

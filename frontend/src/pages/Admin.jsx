@@ -1134,7 +1134,7 @@ function Admin() {
                   {contentType === 'Achievements' && (
                     <div className="admin-content-tabs achievement-subtabs">
 
-                      {['All', 'Sports', 'Academics'].map((category) => (
+                      {['All', 'Sports', 'Academics', 'Arts & Culture'].map((category) => (
                         <button
                           key={category}
                           className={
@@ -1380,8 +1380,10 @@ function Admin() {
                     >
                       <option value="News">News</option>
                       <option value="Events">Events</option>
-                      <option value="Sports">Sports Achievement</option>
                       <option value="Academics">Academic Achievement</option>
+                      <option value="Sports">Sports Achievement</option>
+                      <option value="Arts & Culture">Arts & Culture</option>
+
                     </select>
 
                     {/* TITLE */}
@@ -1429,7 +1431,7 @@ function Admin() {
                               contentForm.postFormat === 'Article' &&
                               !(
                                 contentForm.category === 'Achievements' &&
-                                ['Academics', 'Sports'].includes(contentForm.achievementType) &&
+                                ['Academics', 'Sports', 'Arts & Culture'].includes(contentForm.achievementType) &&
                                 contentForm.studentResults?.length > 0
                               )
                             }

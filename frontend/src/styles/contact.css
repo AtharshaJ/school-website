@@ -30,9 +30,9 @@
 
     text-align: center;
 
-    background-image: url('/school-gate.jpg');
+    background-image: url('/contact.jpg');
     background-size: cover;
-    background-position: center 5%;
+    background-position: center 35%;
     background-repeat: no-repeat;
 
     overflow: hidden;
@@ -444,9 +444,9 @@
     justify-content: center;
 
     text-align: center;
-    background-image: url('/school-gate.jpg');
+    background-image: url('/news.webp');
     background-size: cover;
-    background-position: center 5%;
+    background-position: center 35%;
     background-repeat: no-repeat;
 
     overflow: hidden;
