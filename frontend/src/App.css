@@ -480,7 +480,7 @@
 @media (max-width: 600px) {
   .hero {
     background-image: url('/school-gate4.jpg');
-    background-position: center center;
+    background-position: 55% center;
     background-size: cover;
     min-height: 85svh;
   }
