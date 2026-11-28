@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import '../styles/sitenavigation.css'
 
 function SiteNavigation() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -51,34 +52,36 @@ function SiteNavigation() {
           <nav className="navigation-links">
 
             <Link to="/" onClick={closeMenu}>
-              <span>01</span>
+              <span className="nav-bullet"></span>
               Home
             </Link>
 
             <Link to="/school-song" onClick={closeMenu}>
-              <span>02</span>
+              <span className="nav-bullet"></span>
               School Song
             </Link>
 
             <Link to="/news" onClick={closeMenu}>
-              <span>03</span>
+              <span className="nav-bullet"></span>
               News & Events
             </Link>
 
             <Link to="/achievements" onClick={closeMenu}>
-              <span>04</span>
-              Achievments
+              <span className="nav-bullet"></span>
+              Achievements
             </Link>
 
-            <Link to="/history" onClick={closeMenu}><span>05</span>History</Link>
+            <Link to="/history" onClick={closeMenu}>
+              <span className="nav-bullet"></span>
+              History
+            </Link>
 
             <Link to="/contact" onClick={closeMenu}>
-              <span>06</span>
+              <span className="nav-bullet"></span>
               Contact Us
             </Link>
 
           </nav>
-
           <p className="navigation-footer">
             KNOWLEDGE · CHARACTER · EXCELLENCE
           </p>

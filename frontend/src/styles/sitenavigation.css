@@ -1,0 +1,65 @@
+.navigation-links a {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.nav-bullet {
+    width: 8px;
+    height: 8px;
+    min-width: 8px;
+    border-radius: 50%;
+    background: #c5a46d;
+    transition: all 0.3s ease;
+}
+
+.navigation-links a:hover .nav-bullet {
+    transform: scale(1.5);
+    background: #ffffff;
+}
+
+/* Transparent hamburger button */
+.menu-toggle {
+    background: rgba(23, 62, 112, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: none;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.menu-toggle span {
+    background: #ffffff;
+}
+
+/* ==============================
+   SMALL SCREEN FONT SIZES
+============================== */
+
+@media (max-width: 600px) {
+
+    /* Navigation heading */
+    .navigation-label {
+        font-size: 11px;
+    }
+
+    /* Navigation links */
+    .navigation-links a {
+        font-size: 20px;
+    }
+
+    /* Navigation footer */
+    .navigation-footer {
+        font-size: 10px;
+    }
+
+    /* Home hero heading */
+    .welcome-content h1 {
+        font-size: 34px;
+    }
+
+    /* Home hero description */
+    .welcome-description {
+        font-size: 14px;
+    }
+
+}
