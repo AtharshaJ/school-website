@@ -14,21 +14,15 @@
    HERO SECTION
 ============================== */
 
-
-/* ==============================
-   HERO SECTION
-============================== */
-
 .programmes-hero {
     position: relative;
     width: 100%;
-    min-height: 85vh;
-    padding: 120px 20px;
+    min-height: 70vh;
+    padding: 100px 20px;
 
     display: flex;
     align-items: center;
     justify-content: center;
-
     text-align: center;
 
     background-image: url('/academics2.webp');
@@ -54,7 +48,7 @@
     position: relative;
     z-index: 2;
     width: 100%;
-    padding: 30px 20px;
+    padding: 25px 20px;
     color: white;
 }
 
@@ -63,12 +57,12 @@
     font-size: 12px;
     font-weight: 400;
     letter-spacing: 5px;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
 .programmes-hero-content h1 {
     font-family: Georgia, serif;
-    font-size: clamp(45px, 7vw, 85px);
+    font-size: clamp(42px, 6vw, 75px);
     font-weight: 400;
     color: white;
     line-height: 1.2;
@@ -77,53 +71,14 @@
 
 .programmes-hero-content>p:last-child {
     display: block;
-    margin: 25px auto 0;
+    margin: 20px auto 0;
     max-width: 650px;
 
-    font-size: 16px;
+    font-size: 15px;
     color: #D8BD83;
     letter-spacing: 1px;
-    line-height: 1.8;
+    line-height: 1.7;
 }
-
-/* TABLET HERO */
-
-@media (min-width: 601px) and (max-width: 900px) {
-    .programmes-hero {
-        min-height: 75vh;
-        background-position: center 5%;
-    }
-}
-
-/* MOBILE HERO */
-
-@media (max-width: 600px) {
-    .programmes-hero {
-        min-height: 75vh;
-        padding: 100px 18px;
-        background-position: center 10%;
-        background-size: cover;
-    }
-
-    .programmes-hero-content {
-        padding: 30px 20px;
-    }
-
-    .programmes-eyebrow {
-        font-size: 10px;
-        letter-spacing: 3px;
-    }
-
-    .programmes-hero-content h1 {
-        font-size: clamp(38px, 10vw, 52px);
-    }
-
-    .programmes-hero-content>p:last-child {
-        font-size: 14px;
-        line-height: 1.8;
-    }
-}
-
 
 /* ==============================
    INTRODUCTION
@@ -132,7 +87,7 @@
 .programmes-intro {
     max-width: 850px;
     margin: auto;
-    padding: 90px 25px 45px;
+    padding: 55px 25px 35px;
     text-align: center;
 }
 
@@ -236,6 +191,23 @@
     font-size: 15px;
     line-height: 1.9;
     margin: 0;
+}
+
+/* Grade label */
+
+.programme-grades {
+    display: inline-block;
+    margin: 0 0 20px;
+    padding: 7px 16px;
+
+    background: #E8EEF6;
+    color: #173E70;
+    border-left: 3px solid #C5A66B;
+    border-radius: 3px;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
 }
 
 /* ==============================
@@ -349,39 +321,57 @@
     }
 }
 
+/* Tablet hero */
+
+@media (min-width: 601px) and (max-width: 900px) {
+
+    .programmes-hero {
+        min-height: 60vh;
+        background-position: center 5%;
+    }
+
+}
+
 /* ==============================
    MOBILE
 ============================== */
 
 @media (max-width: 600px) {
 
+    /* Hero */
+
     .programmes-hero {
-        min-height: 75vh;
-        padding: 100px 18px;
+        min-height: 58vh;
+        padding: 85px 16px 45px;
         background-position: center 10%;
         background-size: cover;
     }
 
     .programmes-hero-content {
-        padding: 30px 20px;
+        padding: 20px 10px;
     }
 
     .programmes-eyebrow {
-        font-size: 10px;
-        letter-spacing: 3px;
+        font-size: 9px;
+        letter-spacing: 2.5px;
+        margin-bottom: 16px;
     }
 
     .programmes-hero-content h1 {
-        font-size: clamp(38px, 10vw, 52px);
+        font-size: clamp(34px, 8.5vw, 46px);
+        line-height: 1.15;
     }
 
     .programmes-hero-content>p:last-child {
-        font-size: 14px;
-        line-height: 1.8;
+        font-size: 13px;
+        line-height: 1.7;
+        margin-top: 16px;
     }
 
+    /* Introduction */
+
     .programmes-intro {
-        padding: 65px 20px 30px;
+        padding: 40px 20px 25px;
     }
 
     .programmes-intro h2 {
@@ -390,7 +380,10 @@
 
     .programmes-intro>p:last-child {
         font-size: 14px;
+        line-height: 1.8;
     }
+
+    /* Programme sections */
 
     .programmes-list {
         padding: 10px 22px 55px;
@@ -427,12 +420,20 @@
 
     .programme-text h2 {
         font-size: 30px;
+        margin-bottom: 18px;
+    }
+
+    .programme-grades {
+        font-size: 11px;
+        margin-bottom: 17px;
     }
 
     .programme-description {
         font-size: 14px;
         line-height: 1.9;
     }
+
+    /* Oval photographs */
 
     .programme-image-oval,
     .programme-image-decoration {
@@ -444,6 +445,8 @@
     .programme-image-decoration {
         transform: translate(8px, 8px);
     }
+
+    /* Closing section */
 
     .programmes-closing {
         padding: 60px 22px;
@@ -473,6 +476,11 @@
     .programme-image-decoration {
         height: 195px;
     }
+
+    .programmes-hero-content h1 {
+        font-size: 33px;
+    }
+
 }
 
 /* ==============================
@@ -488,4 +496,5 @@
     .programme-image-oval:hover img {
         transform: none;
     }
+
 }
