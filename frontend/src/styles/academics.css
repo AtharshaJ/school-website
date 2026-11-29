@@ -843,3 +843,60 @@
     }
 
 }
+
+
+/* ==============================
+   ACHIEVEMENT CARD POSTER / IMAGE
+============================== */
+
+.achievement-card-image {
+    width: 100%;
+    height: 260px;
+    aspect-ratio: auto;
+    padding: 12px;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    background: #F1F5FA;
+}
+
+.achievement-card-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+
+    object-fit: contain;
+    object-position: center;
+
+    transition: none;
+}
+
+/* Keep poster fully visible on hover */
+.achievement-card:hover .achievement-card-image img {
+    transform: none;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .achievement-card-image {
+        height: 240px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .achievement-card-image {
+        height: 260px;
+    }
+}
+
+/* Small mobile */
+@media (max-width: 380px) {
+    .achievement-card-image {
+        height: 240px;
+    }
+}

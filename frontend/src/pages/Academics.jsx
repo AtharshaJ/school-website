@@ -301,12 +301,14 @@ function Academics() {
                         {!loading && !error && (
                             <>
                                 <div className="achievements-grid">
+
                                     {displayedAchievements.map((item) => (
                                         <article
                                             className="achievement-card"
                                             key={item.id}
                                             onClick={() => setSelectedAchievement(item)}
                                         >
+                                            {/* Achievement Image / Poster */}
                                             {item.imageUrl && (
                                                 <div className="achievement-card-image">
                                                     <img
@@ -344,6 +346,7 @@ function Academics() {
                                             </div>
                                         </article>
                                     ))}
+
                                 </div>
 
                                 {/* PAGINATION */}

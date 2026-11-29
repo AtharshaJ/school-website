@@ -265,6 +265,7 @@ function News() {
                                                     className="news-card"
                                                     key={article.id}
                                                 >
+
                                                     <div className="news-card-content">
 
                                                         {/* Blue Title Header */}
@@ -272,6 +273,17 @@ function News() {
                                                             <span>{article.category}</span>
                                                             <h3>{article.title}</h3>
                                                         </div>
+
+                                                        {/* Poster Image - Only for Poster Posts */}
+                                                        {article.postFormat === 'Poster' && article.imageUrl && (
+                                                            <div className="news-card-poster">
+                                                                <img
+                                                                    src={article.imageUrl}
+                                                                    alt={article.title}
+                                                                    loading="lazy"
+                                                                />
+                                                            </div>
+                                                        )}
 
                                                         {/* News Preview */}
                                                         <div className="news-card-body">
@@ -297,7 +309,9 @@ function News() {
                                                                 Read More
                                                             </button>
                                                         </div>
+
                                                     </div>
+
                                                 </article>
                                             ))}
                                         </div>
