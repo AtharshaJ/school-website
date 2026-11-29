@@ -21,6 +21,7 @@ import PageTransition from './components/PageTransition'
 import News from './pages/News.jsx'
 import Academics from './pages/Academics.jsx'
 import Contact from './pages/Contact.jsx'
+import AcademicProgrammes from './pages/AcademicProgrammes.jsx'
 
 // Protect the admin dashboard
 function ProtectedAdmin() {
@@ -79,6 +80,7 @@ function App() {
           <Route path="/achievements" element={<Academics />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/admin" element={<Navigate to="/" replace />} />
+          <Route path="/academic-programmes" element={<AcademicProgrammes />} />
         </Routes>
       </PageTransition>
     </BrowserRouter>

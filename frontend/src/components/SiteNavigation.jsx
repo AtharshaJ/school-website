@@ -71,6 +71,11 @@ function SiteNavigation() {
               Achievements
             </Link>
 
+            <Link to="/academic-programmes" onClick={closeMenu}>
+              <span className="nav-bullet"></span>
+              Academics
+            </Link>
+
             <Link to="/history" onClick={closeMenu}>
               <span className="nav-bullet"></span>
               History

@@ -1,0 +1,491 @@
+/* ==============================
+   ACADEMIC PROGRAMMES PAGE
+============================== */
+
+.academic-programmes-page {
+    min-height: 100vh;
+    background: #F1F5FA;
+    color: #0A1D37;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ==============================
+   HERO SECTION
+============================== */
+
+
+/* ==============================
+   HERO SECTION
+============================== */
+
+.programmes-hero {
+    position: relative;
+    width: 100%;
+    min-height: 85vh;
+    padding: 120px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background-image: url('/academics2.webp');
+    background-size: cover;
+    background-position: center 5%;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+}
+
+.programmes-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background: linear-gradient(to right,
+            rgba(10, 29, 55, 0.72) 0%,
+            rgba(10, 29, 55, 0.58) 45%,
+            rgba(10, 29, 55, 0.40) 100%);
+}
+
+.programmes-hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 30px 20px;
+    color: white;
+}
+
+.programmes-eyebrow {
+    color: #D8BD83;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+.programmes-hero-content h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(45px, 7vw, 85px);
+    font-weight: 400;
+    color: white;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.programmes-hero-content>p:last-child {
+    display: block;
+    margin: 25px auto 0;
+    max-width: 650px;
+
+    font-size: 16px;
+    color: #D8BD83;
+    letter-spacing: 1px;
+    line-height: 1.8;
+}
+
+/* TABLET HERO */
+
+@media (min-width: 601px) and (max-width: 900px) {
+    .programmes-hero {
+        min-height: 75vh;
+        background-position: center 5%;
+    }
+}
+
+/* MOBILE HERO */
+
+@media (max-width: 600px) {
+    .programmes-hero {
+        min-height: 75vh;
+        padding: 100px 18px;
+        background-position: center 10%;
+        background-size: cover;
+    }
+
+    .programmes-hero-content {
+        padding: 30px 20px;
+    }
+
+    .programmes-eyebrow {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .programmes-hero-content h1 {
+        font-size: clamp(38px, 10vw, 52px);
+    }
+
+    .programmes-hero-content>p:last-child {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+}
+
+
+/* ==============================
+   INTRODUCTION
+============================== */
+
+.programmes-intro {
+    max-width: 850px;
+    margin: auto;
+    padding: 90px 25px 45px;
+    text-align: center;
+}
+
+.programmes-section-label {
+    color: #A1844F;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.programmes-intro h2 {
+    color: #0A1D37;
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 4vw, 45px);
+    font-weight: 400;
+    line-height: 1.3;
+    margin: 0;
+}
+
+.programmes-intro>p:last-child {
+    display: block;
+    max-width: 650px;
+    margin: 20px auto 0;
+    color: #64748B;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* ==============================
+   PROGRAMME SECTIONS
+============================== */
+
+.programmes-list {
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+    padding: 30px 40px 90px;
+}
+
+.programme-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 75px;
+
+    min-height: 410px;
+    padding: 55px 0;
+}
+
+.programme-row+.programme-row {
+    border-top: 1px solid #E1E8F0;
+}
+
+/* Alternate image and text */
+
+.programme-row.image-left .programme-text {
+    order: 2;
+}
+
+.programme-row.image-left .programme-image-wrap {
+    order: 1;
+}
+
+/* ==============================
+   PROGRAMME TEXT
+============================== */
+
+.programme-text {
+    width: 100%;
+    max-width: 510px;
+}
+
+.programme-number {
+    display: inline-block;
+    color: #C5A66B;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.programme-level {
+    color: #A1844F;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin: 0 0 16px;
+}
+
+.programme-text h2 {
+    color: #0A1D37;
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 3.5vw, 42px);
+    font-weight: 400;
+    line-height: 1.3;
+    margin: 0 0 22px;
+}
+
+.programme-description {
+    color: #64748B;
+    font-size: 15px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+/* ==============================
+   OVAL PHOTOGRAPHS
+============================== */
+
+.programme-image-wrap {
+    position: relative;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.programme-image-oval {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 440px;
+    height: 295px;
+
+    overflow: hidden;
+    border-radius: 50%;
+
+    background: #E5ECF4;
+    box-shadow: 0 8px 28px rgba(10, 29, 55, 0.10);
+}
+
+.programme-image-oval img {
+    width: 100%;
+    height: 100%;
+    display: block;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 0.5s ease;
+}
+
+.programme-image-oval:hover img {
+    transform: scale(1.04);
+}
+
+.programme-image-decoration {
+    position: absolute;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 440px;
+    height: 295px;
+
+    border: 1px solid #C5A66B;
+    border-radius: 50%;
+
+    transform: translate(13px, 12px);
+}
+
+/* ==============================
+   CLOSING SECTION
+============================== */
+
+.programmes-closing {
+    padding: 75px 25px;
+    background: #0A1D37;
+    text-align: center;
+}
+
+.programmes-closing>p {
+    color: #D8BD83;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.programmes-closing h2 {
+    max-width: 750px;
+    margin: auto;
+
+    color: white;
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 4vw, 43px);
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (max-width: 1024px) {
+
+    .programmes-list {
+        padding: 30px 28px 75px;
+    }
+
+    .programme-row {
+        gap: 40px;
+        min-height: 350px;
+    }
+
+    .programme-image-oval,
+    .programme-image-decoration {
+        height: 235px;
+    }
+
+    .programme-text h2 {
+        font-size: 32px;
+    }
+}
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 600px) {
+
+    .programmes-hero {
+        min-height: 75vh;
+        padding: 100px 18px;
+        background-position: center 10%;
+        background-size: cover;
+    }
+
+    .programmes-hero-content {
+        padding: 30px 20px;
+    }
+
+    .programmes-eyebrow {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .programmes-hero-content h1 {
+        font-size: clamp(38px, 10vw, 52px);
+    }
+
+    .programmes-hero-content>p:last-child {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .programmes-intro {
+        padding: 65px 20px 30px;
+    }
+
+    .programmes-intro h2 {
+        font-size: 30px;
+    }
+
+    .programmes-intro>p:last-child {
+        font-size: 14px;
+    }
+
+    .programmes-list {
+        padding: 10px 22px 55px;
+    }
+
+    .programme-row {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 32px;
+
+        min-height: auto;
+        padding: 45px 0;
+    }
+
+    .programme-row.image-left .programme-text,
+    .programme-row.image-left .programme-image-wrap {
+        order: initial;
+    }
+
+    .programme-text {
+        max-width: 100%;
+    }
+
+    .programme-number {
+        font-size: 25px;
+        margin-bottom: 13px;
+    }
+
+    .programme-level {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .programme-text h2 {
+        font-size: 30px;
+    }
+
+    .programme-description {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .programme-image-oval,
+    .programme-image-decoration {
+        width: 88%;
+        max-width: 360px;
+        height: 220px;
+    }
+
+    .programme-image-decoration {
+        transform: translate(8px, 8px);
+    }
+
+    .programmes-closing {
+        padding: 60px 22px;
+    }
+
+    .programmes-closing h2 {
+        font-size: 29px;
+    }
+}
+
+/* ==============================
+   SMALL MOBILE
+============================== */
+
+@media (max-width: 380px) {
+
+    .programmes-list {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .programme-text h2 {
+        font-size: 27px;
+    }
+
+    .programme-image-oval,
+    .programme-image-decoration {
+        height: 195px;
+    }
+}
+
+/* ==============================
+   ACCESSIBILITY
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .programme-image-oval img {
+        transition: none;
+    }
+
+    .programme-image-oval:hover img {
+        transform: none;
+    }
+}
