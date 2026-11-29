@@ -308,41 +308,40 @@ function Academics() {
                                             key={item.id}
                                             onClick={() => setSelectedAchievement(item)}
                                         >
-                                            {/* Achievement Image / Poster */}
-                                            {item.imageUrl && (
-                                                <div className="achievement-card-image">
-                                                    <img
-                                                        src={item.imageUrl}
-                                                        alt={item.title || 'School achievement'}
-                                                        loading="lazy"
-                                                    />
-                                                </div>
-                                            )}
+
 
                                             <div className="achievement-card-content">
-                                                <span className="achievement-category">
-                                                    {item.achievementType}
-                                                </span>
 
-                                                {item.date && (
-                                                    <p className="achievement-date">
-                                                        {item.date}
-                                                    </p>
-                                                )}
+                                                <div className="achievement-card-header">
+                                                    <span className="achievement-category">
+                                                        {item.achievementType}
+                                                    </span>
 
-                                                <h3>{item.title}</h3>
+                                                    {item.date && (
+                                                        <p className="achievement-date">
+                                                            {item.date}
+                                                        </p>
+                                                    )}
 
-                                                {item.content && (
-                                                    <p className="achievement-excerpt">
-                                                        {item.content.length > 140
-                                                            ? `${item.content.slice(0, 140)}...`
-                                                            : item.content}
-                                                    </p>
-                                                )}
+                                                    <h3>{item.title}</h3>
+                                                </div>
 
-                                                <span className="achievement-read-more">
-                                                    View Achievement →
-                                                </span>
+                                                <div className="achievement-card-body">
+
+                                                    {item.content && (
+                                                        <p className="achievement-excerpt">
+                                                            {item.content.length > 140
+                                                                ? `${item.content.slice(0, 140)}...`
+                                                                : item.content}
+                                                        </p>
+                                                    )}
+
+                                                    <span className="achievement-read-more">
+                                                        View Achievement →
+                                                    </span>
+
+                                                </div>
+
                                             </div>
                                         </article>
                                     ))}

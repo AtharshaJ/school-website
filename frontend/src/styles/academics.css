@@ -174,15 +174,19 @@
    ACHIEVEMENT CARD
 ============================== */
 
+
+/* ==============================
+   ACHIEVEMENT CARD
+============================== */
+
 .achievement-card {
     min-width: 0;
-
     display: flex;
     flex-direction: column;
 
     background: white;
     border: 1px solid #E1E8F0;
-    border-radius: 12px;
+    border-radius: 10px;
     overflow: hidden;
 
     cursor: pointer;
@@ -199,45 +203,24 @@
     box-shadow: 0 15px 35px rgba(10, 29, 55, 0.12);
 }
 
-/* Card image */
-
-.achievement-card-image {
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    background: #E5ECF4;
-}
-
-.achievement-card-image img {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-
-    transition: transform 0.5s ease;
-}
-
-.achievement-card:hover .achievement-card-image img {
-    transform: scale(1.04);
-}
-
 /* Card content */
 
 .achievement-card-content {
     flex: 1;
-
     display: flex;
     flex-direction: column;
     align-items: flex-start;
 
     padding: 26px 25px;
+    background: white;
 }
+
+/* Blue category header */
 
 .achievement-category {
     display: inline-block;
-
     padding: 6px 12px;
-    border-radius: 20px;
+    border-radius: 3px;
 
     background: #E8EEF6;
     color: #173E70;
@@ -259,9 +242,7 @@
     font-size: 20px;
     font-weight: 600;
     line-height: 1.4;
-
     margin: 10px 0 13px;
-
     overflow-wrap: anywhere;
 }
 
@@ -269,25 +250,18 @@
     color: #64748B;
     font-size: 14px;
     line-height: 1.8;
-
     margin-bottom: 22px;
-
     overflow-wrap: anywhere;
 }
-
-/* View achievement */
 
 .achievement-read-more {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-
     margin-top: auto;
     padding: 11px 22px;
 
     border-radius: 5px;
-
     background: #0A1D37;
     color: white;
 
@@ -899,4 +873,165 @@
     .achievement-card-image {
         height: 240px;
     }
+}
+
+
+/* ==============================
+   ACHIEVEMENT CARD HEADER
+============================== */
+
+.achievement-card-header {
+    width: 100%;
+    padding: 23px 25px;
+    background: #0A1D37;
+    color: white;
+}
+
+.achievement-card-header .achievement-category {
+    background: rgba(255, 255, 255, 0.12);
+    color: #D8BD83;
+}
+
+.achievement-card-header .achievement-date {
+    color: rgba(255, 255, 255, 0.65);
+    margin: 13px 0 8px;
+}
+
+.achievement-card-header h3 {
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.achievement-card-body {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 23px 25px;
+    background: white;
+}
+
+.achievement-card-body .achievement-excerpt {
+    margin-top: 0;
+}
+
+@media (max-width: 600px) {
+
+    .achievement-card-header,
+    .achievement-card-body {
+        padding: 21px;
+    }
+}
+
+/* ==============================
+   ACHIEVEMENT CARD - MATCH NEWS
+============================== */
+
+.achievement-card-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    width: 100%;
+    background: transparent;
+}
+
+/* NAVY HEADER */
+
+.achievement-card-header {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 25px 28px;
+    background: #0A1D37;
+    color: #FFFFFF;
+}
+
+.achievement-card-header .achievement-category {
+    display: block;
+    color: #D8BD83;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.achievement-card-header .achievement-date {
+    color: #8995A5;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.achievement-card-header h3 {
+    color: #FFFFFF;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.45;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* WHITE BODY */
+
+.achievement-card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 25px 28px;
+    background: #FFFFFF;
+}
+
+.achievement-card-body .achievement-excerpt {
+    color: #64748B;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+/* READ MORE */
+
+.achievement-read-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: auto;
+    padding: 11px 22px;
+    border-radius: 5px;
+    background: #0A1D37;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.achievement-card:hover .achievement-read-more {
+    background: #A1844F;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .achievement-card-header,
+    .achievement-card-body {
+        padding: 23px;
+    }
+}
+
+.achievement-card-header .achievement-category {
+    background: transparent;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+    color: #D8BD83;
 }
