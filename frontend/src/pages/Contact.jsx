@@ -4,7 +4,6 @@ import SiteHeader from '../components/SiteHeader'
 import SiteFooter from '../components/SiteFooter'
 import { Phone, Mail, MapPin } from 'lucide-react'
 
-
 function Contact() {
     return (
         <main className="contact-page">
@@ -67,8 +66,8 @@ function Contact() {
                         <h3>Telephone</h3>
 
                         <p>
-                            <a href="tel:+94212223456">
-                                +94 21 222 3456
+                            <a href="tel:+94212055601">
+                                021 2055601
                             </a>
                         </p>
                     </div>
@@ -103,6 +102,34 @@ function Contact() {
                                 rel="noopener noreferrer"
                             >
                                 Thondaimanaru, Jaffna, Northern Province, Sri Lanka
+                            </a>
+                        </p>
+                    </div>
+
+                    {/* FACEBOOK */}
+                    <div className="contact-card">
+                        <div className="contact-icon">
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="25"
+                                height="25"
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                                aria-hidden="true"
+                            >
+                                <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4z" />
+                            </svg>
+                        </div>
+
+                        <h3>Facebook Page</h3>
+
+                        <p>
+                            <a
+                                href="https://www.facebook.com/profile.php?id=61562446271060"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Visit our official Facebook page
                             </a>
                         </p>
                     </div>

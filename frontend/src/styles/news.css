@@ -983,3 +983,56 @@
         height: 260px;
     }
 }
+
+
+/* ==============================
+   EQUAL NEWS CARD HEADERS
+============================== */
+
+.news-card-header {
+    width: 100%;
+    height: 190px;
+    min-height: 190px;
+    max-height: 190px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+
+    padding: 23px 28px;
+    overflow: hidden;
+}
+
+/* Category */
+.news-card-header span {
+    flex-shrink: 0;
+    margin-bottom: 12px;
+}
+
+/* Title */
+.news-card-header h3 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    font-size: 20px;
+    line-height: 1.5;
+    max-height: 3em;
+
+    margin: 0;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .news-card-header {
+        height: 190px;
+        min-height: 190px;
+        max-height: 190px;
+        padding: 23px;
+    }
+}
