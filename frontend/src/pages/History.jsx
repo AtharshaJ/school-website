@@ -72,7 +72,7 @@ function History() {
       <section className="history-intro">
         <p className="history-label">OUR BEGINNINGS</p>
 
-        <h2>A Journey That Began in 1912</h2>
+        <h2>A Journey That Began in </h2>
 
         <div className="history-year">1912</div>
 
