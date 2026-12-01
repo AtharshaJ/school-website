@@ -358,3 +358,20 @@
     color: rgba(255, 255, 255, 0.9);
   }
 }
+
+/* Average screens – side gradient blending into bottom gradient */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .hero-overlay {
+    background:
+      linear-gradient(to top,
+        rgba(10, 29, 55, 0.95) 0%,
+        rgba(10, 29, 55, 0.65) 25%,
+        rgba(10, 29, 55, 0) 65%),
+      linear-gradient(to right,
+        #0A1D37 0%,
+        #0A1D37 25%,
+        rgba(10, 29, 55, 0.85) 40%,
+        rgba(10, 29, 55, 0.35) 60%,
+        rgba(10, 29, 55, 0) 80%) !important;
+  }
+}
