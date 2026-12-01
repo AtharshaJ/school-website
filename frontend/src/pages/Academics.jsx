@@ -262,7 +262,7 @@ function Academics() {
                     >
                         <div className="academics-section-heading">
                             <p>CELEBRATING SUCCESS</p>
-                            <h2>MOMENTS OF PRIDE</h2>
+                            <h2>Moments Of Pride</h2>
                             <span>
                                 Recognising dedication, determination
                                 and outstanding accomplishments.

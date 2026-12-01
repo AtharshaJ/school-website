@@ -94,7 +94,9 @@
 
 .programmes-section-label {
     color: #A1844F;
-    font-size: 11px;
+    font-size:
+
+        11px;
     font-weight: 700;
     letter-spacing: 4px;
     margin-bottom: 18px;
@@ -498,4 +500,13 @@
         transform: none;
     }
 
+}
+
+.programmes-intro h2 {
+    color: #0A1D37;
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 500;
+    line-height: 1.3;
+    margin: 0;
 }
