@@ -527,3 +527,51 @@
   color: white;
   transform: translateY(100px);
 }
+
+@media (max-width: 600px) {
+  .history-founder {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 60px 20px;
+  }
+
+  .history-founder-image {
+    height: 350px;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .history-founder {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 60px 20px;
+  }
+
+  .history-founder-image {
+    height: 350px;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}
+
+/* Prevent founder image from overlapping text on mobile */
+@media (max-width: 600px) {
+  .history-founder {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .history-founder-image {
+    transform: none !important;
+    margin-bottom: 0;
+  }
+
+  .history-founder-content {
+    position: relative;
+    z-index: 1;
+    margin-top: 0;
+  }
+}
