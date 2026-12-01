@@ -1,13 +1,24 @@
 
-<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://thondaimanaru-vmv.edu.lk/</loc></url>
-  <url><loc>https://thondaimanaru-vmv.edu.lk/history</loc></url>
-  <url><loc>https://thondaimanaru-vmv.edu.lk/academics</loc></url>
-  <url><loc>https://thondaimanaru-vmv.edu.lk/news</loc></url>
   <url>
-  <loc>https://thondaimanaru-vmv.edu.lk/achievements</loc>
-</url>
-  <url><loc>https://thondaimanaru-vmv.edu.lk/contact</loc></url>
-  <url><loc>https://thondaimanaru-vmv.edu.lk/school-song</loc></url>
+    <loc>https://thondaimanaru-vmv.edu.lk/</loc>
+  </url>
+  <url>
+    <loc>https://thondaimanaru-vmv.edu.lk/history</loc>
+  </url>
+  <url>
+    <loc>https://thondaimanaru-vmv.edu.lk/academics</loc>
+  </url>
+  <url>
+    <loc>https://thondaimanaru-vmv.edu.lk/achievements</loc>
+  </url>
+  <url>
+    <loc>https://thondaimanaru-vmv.edu.lk/news</loc>
+  </url>
+  <url>
+    <loc>https://thondaimanaru-vmv.edu.lk/contact</loc>
+  </url>
+  <url>
+    <loc>https://thondaimanaru-vmv.edu.lk/school-song</loc>
+  </url>
 </urlset>
