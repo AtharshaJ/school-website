@@ -516,3 +516,14 @@
   color: #0A1D37;
   margin: 0;
 }
+
+.history-hero-content {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  padding: 30px 20px;
+
+  color: white;
+  transform: translateY(100px);
+}
