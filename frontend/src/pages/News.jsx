@@ -222,7 +222,7 @@ function News() {
                     >
                         <div className="news-heading">
                             <p>STAY CONNECTED</p>
-                            <h2>Latest From Our School</h2>
+                            <h2>News, Events & Highlights</h2>
                         </div>
 
                         {/* News Categories */}

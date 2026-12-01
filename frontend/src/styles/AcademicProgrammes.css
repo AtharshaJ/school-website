@@ -50,6 +50,7 @@
     width: 100%;
     padding: 25px 20px;
     color: white;
+    transform: translateY(20px);
 }
 
 .programmes-eyebrow {
@@ -87,7 +88,7 @@
 .programmes-intro {
     max-width: 850px;
     margin: auto;
-    padding: 55px 25px 35px;
+    padding: 110px 25px 35px;
     text-align: center;
 }
 

@@ -403,7 +403,7 @@
   height: 100%;
   display: block;
   object-fit: cover;
-  object-position: center;
+  object-position: 55% center;
 }
 
 /* FOUNDER CONTENT */
@@ -500,4 +500,9 @@
     text-align: left;
     font-size: 16px;
   }
+}
+
+/* Slightly lower the founder's image */
+.history-founder-image {
+  transform: translateY(75px);
 }

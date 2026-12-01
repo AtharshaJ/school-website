@@ -25,7 +25,7 @@ function History() {
 
         <div className="history-founder-image">
           <img
-            src="/founder.webp"
+            src="/founder3.jpg"
             alt="C. Veerakaththipillai, founder of the school"
           />
         </div>
