@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react'
+import { useNavigate, useLocation } from 'react-router-dom'
 import {
     collection,
     onSnapshot,
@@ -19,6 +20,8 @@ function News() {
     const [error, setError] = useState('')
     const [currentPage, setCurrentPage] = useState(1)
     const [selectedArticle, setSelectedArticle] = useState(null)
+    const navigate = useNavigate()
+    const location = useLocation()
     const articlesPerPage = 6
 
 
@@ -62,6 +65,30 @@ function News() {
         return () => unsubscribe()
     }, [])
 
+    useEffect(() => {
+        const articleId = location.pathname.startsWith('/news/')
+            ? decodeURIComponent(location.pathname.slice('/news/'.length))
+            : null
+
+        if (!articleId) {
+            setSelectedArticle(null)
+            return
+        }
+
+        if (loading || error) return
+
+        const article = articles.find(
+            (item) => item.id === articleId
+        )
+
+        if (article) {
+            setSelectedArticle(article)
+        } else {
+            setSelectedArticle(null)
+            navigate('/news', { replace: true })
+        }
+    }, [location.pathname, articles, loading, error, navigate])
+
 
     const filteredArticles =
         activeCategory === 'All'
@@ -97,7 +124,7 @@ function News() {
     const handleCategoryChange = (category) => {
         setActiveCategory(category)
         setCurrentPage(1)
-        setSelectedArticle(null)
+        navigate('/news')
     }
 
     const handlePageChange = (page) => {
@@ -137,7 +164,7 @@ function News() {
                     >
                         <button
                             className="news-back-button"
-                            onClick={() => setSelectedArticle(null)}
+                            onClick={() => navigate('/news')}
                         >
                             ← Back to News
                         </button>
@@ -304,7 +331,7 @@ function News() {
 
                                                             <button
                                                                 className="news-read-more"
-                                                                onClick={() => setSelectedArticle(article)}
+                                                                onClick={() => navigate(`/news/${article.id}`)}
                                                             >
                                                                 Read More
                                                             </button>

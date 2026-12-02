@@ -48,9 +48,8 @@ function IdentitySection() {
         {identityCards.map((card) => (
           <button
             type="button"
-            className={`identity-card ${
-              flippedCards.includes(card.id) ? 'flipped' : ''
-            }`}
+            className={`identity-card ${flippedCards.includes(card.id) ? 'flipped' : ''
+              }`}
             key={card.id}
             onClick={() => toggleCard(card.id)}
             aria-label={`Flip ${card.title} card`}
@@ -58,9 +57,7 @@ function IdentitySection() {
           >
             <span className="identity-card-inner">
               <span className="identity-card-front">
-                <span className="card-number">
-                  0{card.id}
-                </span>
+
                 <span className="card-title">
                   {card.title}
                 </span>
@@ -73,9 +70,7 @@ function IdentitySection() {
               </span>
 
               <span className="identity-card-back" lang="ta">
-                <span className="card-number">
-                  0{card.id}
-                </span>
+
                 <span className="card-title">
                   {card.tamilTitle}
                 </span>

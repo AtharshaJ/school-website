@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from 'react'
-
+import { useNavigate, useLocation } from 'react-router-dom'
 import {
     collection,
     onSnapshot,
@@ -24,6 +24,8 @@ function Academics() {
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
     const [selectedAchievement, setSelectedAchievement] = useState(null)
+    const navigate = useNavigate()
+    const location = useLocation()
 
     const filteredAchievements = achievements.filter((item) =>
         activeCategory === 'All' ||
@@ -81,6 +83,32 @@ function Academics() {
         return () => unsubscribe()
     }, [])
 
+
+    useEffect(() => {
+        const achievementId = location.pathname.startsWith('/achievements/')
+            ? decodeURIComponent(
+                location.pathname.slice('/achievements/'.length)
+            )
+            : null
+
+        if (!achievementId) {
+            setSelectedAchievement(null)
+            return
+        }
+
+        if (loading || error) return
+
+        const achievement = achievements.find(
+            (item) => item.id === achievementId
+        )
+
+        if (achievement) {
+            setSelectedAchievement(achievement)
+        } else {
+            setSelectedAchievement(null)
+            navigate('/achievements', { replace: true })
+        }
+    }, [location.pathname, achievements, loading, error, navigate])
     return (
         <main className="academics-page">
             <SiteHeader />
@@ -115,7 +143,7 @@ function Academics() {
 
                         <button
                             className="achievement-back-button"
-                            onClick={() => setSelectedAchievement(null)}
+                            onClick={() => navigate('/achievements')}
                         >
                             ← Back to Achievements
                         </button>
@@ -306,7 +334,7 @@ function Academics() {
                                         <article
                                             className="achievement-card"
                                             key={item.id}
-                                            onClick={() => setSelectedAchievement(item)}
+                                            onClick={() => navigate(`/achievements/${item.id}`)}
                                         >
 
 
