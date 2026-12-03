@@ -8,6 +8,7 @@ import SiteNavigation from '../components/SiteNavigation'
 import SiteFooter from '../components/SiteFooter'
 import SiteHeader from '../components/SiteHeader'
 import SchoolStatistics from '../components/SchoolStatistics'
+import LatestHighlights from '../components/LatestHighlights'
 
 
 function Home() {
@@ -140,6 +141,7 @@ function Home() {
 
       <IdentitySection />
       <SchoolStatistics />
+      <LatestHighlights />
 
 
 
