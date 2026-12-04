@@ -1,99 +1,93 @@
-# 🏫 School Website
+# 🌐 Veeragaththippillai Maha Vidyalayam – Official Website
 
-A modern, responsive and interactive school website built to showcase the school's identity, history, news, achievements and activities.
+The official website of **Veeragaththippillai Maha Vidyalayam, Thondaimanaru**, developed to establish the school's digital presence and make important school information easily accessible to students, parents, teachers, and the general public.
 
-The project aims to deliver a premium browsing experience with cinematic animations, elegant layouts and responsive navigation across desktop, tablet and mobile devices.
+🔗 **Live Website:** https://thondaimanaru-vmv.edu.lk/
 
-## ✨ Features
+---
 
-### Currently Implemented
-- Cinematic school introduction screen.
-- Animated school motto presentation.
-- Smooth blue curtain transition.
-- Full-screen school welcome section.
-- Responsive school background image.
-- Dark navy-blue and gold visual theme.
-- Animated hamburger navigation button.
-- Expandable full-screen navigation menu.
-- Hamburger-to-close (X) button animation.
-- Responsive layouts for different screen sizes.
+## 📌 Project Overview
 
-### Planned Features
-- Home page.
-- School history and introduction.
-- News and announcements.
-- Upcoming events.
-- Academic information.
-- Sports and extracurricular activities.
-- Clubs and societies.
-- Student achievements.
-- Photo and video galleries.
-- Contact information.
-- Administrative dashboard for website management.
+This project was developed as part of the **TRCSL Volunteering Programme**, with the objective of providing the school with a simple, accessible, and practical digital platform.
+
+The website consists of seven main pages designed according to the school's requirements, focusing on straightforward navigation, essential information, and a responsive user experience.
+
+The public-facing interface prioritises simplicity rather than unnecessary features, while a separate administrative dashboard provides the tools required to manage website content.
+
+## ✨ Key Features
+
+### 🌍 Public Website
+
+- Seven main pages developed according to school requirements.
+- Dedicated sections for school history, school song, academics, achievements, news, and events.
+- Clean and user-friendly interface.
+- Responsive design for desktop, tablet, and mobile devices.
+- Simple navigation for users of all backgrounds.
+- Dynamic school statistics.
+
+### ⚙️ Administrative Dashboard
+
+A dedicated dashboard that allows authorised administrators to manage website content.
+
+**Content Management**
+- Create, edit, publish, and delete website content.
+- Category-based content management for News, Events, and Achievements.
+- Three different post formats:
+  - **Article Posts:** Detailed news, announcements, and achievements.
+  - **Poster Posts:** Image-based event posters and announcements.
+  - **Social Link Posts:** Links to external social media content.
+
+**Additional Management Features**
+- Student achievement and examination results management.
+- Student details, index numbers, results, and photographs.
+- Image and PDF uploads using Cloudinary.
+- Secure media deletion through a Cloudflare Worker.
+- Dynamic school statistics management.
+- Protected administrator access using Firebase Authentication.
 
 ## 🛠️ Technologies Used
 
 | Technology | Purpose |
 |---|---|
 | React.js | Frontend development |
-| Vite | Development server and build tool |
-| Tailwind CSS | Responsive styling |
-| GSAP | Advanced animations |
-| Motion | UI animations |
-| Lenis | Smooth scrolling |
-| React Router | Page navigation |
-| CSS3 | Custom styling and transitions |
-| Git & GitHub | Version control |
+| JavaScript | Application functionality |
+| CSS | Styling and responsive design |
+| Firebase Authentication | Administrator authentication |
+| Cloud Firestore | Database and content management |
+| Cloudinary | Image and PDF storage |
+| Cloudflare Workers | Secure media deletion |
+| Cloudflare Pages | Website hosting and deployment |
+| Vite | Development and build tooling |
 
-## 📁 Project Structure
+## 🏗️ Application Architecture
 
-```text
-School-Website/
-│
-├── README.md
-│
-└── frontend/
-    ├── public/
-    │
-    ├── src/
-    │   ├── assets/
-    │   │
-    │   ├── components/
-    │   │
-    │   ├── App.jsx
-    │   ├── App.css
-    │   ├── index.css
-    │   └── main.jsx
-    │
-    ├── index.html
-    ├── package.json
-    ├── package-lock.json
-    └── vite.config.js
-```
+The application uses a modern frontend and cloud-based backend architecture.
+
+- **Frontend:** React application built with Vite.
+- **Authentication:** Firebase Authentication for administrator access.
+- **Database:** Cloud Firestore for website content and school statistics.
+- **Media Storage:** Cloudinary for image and PDF management.
+- **Serverless Operations:** Cloudflare Workers for secure media deletion.
+- **Hosting:** Cloudflare Pages.
 
 ## 🚀 Getting Started
 
-Follow these instructions to run the project locally.
-
 ### Prerequisites
-
-Make sure you have installed:
 
 - Node.js
 - npm
-- Visual Studio Code
-- Git (optional, for version control)
+- Git
 
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/AtharshaJ/school-website.git
 ```
 
-### 2. Navigate to the Frontend
+### 2. Navigate to the Project Directory
 
 ```bash
-cd School-Website/frontend
+cd school-website
 ```
 
 ### 3. Install Dependencies
@@ -102,87 +96,54 @@ cd School-Website/frontend
 npm install
 ```
 
-### 4. Start the Development Server
+### 4. Configure Environment Variables
+
+Configure the required Firebase, Cloudinary, and Cloudflare Worker settings according to the project's configuration.
+
+**Important:** Do not expose Firebase service account credentials, Cloudinary API secrets, or other private credentials in the frontend or public repository.
+
+### 5. Start the Development Server
 
 ```bash
 npm run dev
 ```
 
-### 5. Open the Website
+The application will be available at the local development URL provided by Vite.
 
-Open the local URL displayed in your terminal. Usually:
+### 6. Build for Production
 
-```text
-http://localhost:5173/
+```bash
+npm run build
 ```
 
-## 🎨 Design Concept
+To preview the production build locally:
 
-The website follows a modern and elegant visual identity.
-
-**Primary colours:**
-
-| Colour | Hex Code | Usage |
-|---|---|---|
-| Navy Blue | `#0B1E38` | Main background |
-| Dark Blue | `#10243F` | Navigation |
-| Gold | `#D8BD83` | Highlights |
-| White | `#FFFFFF` | Text and contrast |
-| Light Gold | `#E1C58B` | Headings |
-
-The design focuses on:
-- Cinematic visual experiences.
-- Minimal and elegant typography.
-- Smooth transitions and animations.
-- Interactive navigation.
-- Mobile-first responsive layouts.
-
-## 📱 Responsive Design
-
-The website is being developed to support:
-
-- Desktop computers.
-- Laptops.
-- Tablets.
-- Smartphones.
-
-Responsive layouts and touch-friendly navigation are considered throughout development.
+```bash
+npm run preview
+```
 
 ## 🌐 Deployment
 
-The project is being developed with future hosting compatibility in mind.
+The website is deployed using **Cloudflare Pages** and connected to the school's official domain.
 
-Planned deployment platforms:
+🔗 https://thondaimanaru-vmv.edu.lk/
 
-- **Frontend:** Vercel
-- **Backend:** To be decided
-- **Database and image storage:** To be decided
-- **Source code:** GitHub
+## 🎯 Project Goals
 
-Deployment configuration and backend integration will be added as development progresses.
+- Establish an official digital presence for the school.
+- Make school information accessible to the wider community.
+- Provide a simple and convenient browsing experience.
+- Enable administrators to manage website content independently.
+- Develop a maintainable solution based on actual school requirements.
 
-## 🔒 Security
+## 👨‍💻 Developer
 
-Security considerations for future development include:
+**Atharsha Jeyakanthan**
 
-- Secure administrative authentication.
-- Protected administrative operations.
-- Environment variables for sensitive configuration.
-- Server-side validation.
-- Secure API communication.
+Engineering Undergraduate | Computer Science & Engineering
 
-Sensitive credentials and API keys should never be committed to the GitHub repository.
-
-## 📌 Development Status
-
-<code>IN DEVELOPMENT</code>
-
-The project is currently in its initial frontend development stage. The cinematic introduction and interactive navigation are being developed before moving on to the remaining website sections.
-
-## 👩‍💻 Developer
-
-Developed as a modern school website project.
+Interested in Full-Stack Development, Software Engineering, and Technology-driven Solutions.
 
 ---
 
-*Building a digital space that reflects the school's identity, history and achievements.*
+*Developed as part of the TRCSL Volunteering Programme.*
